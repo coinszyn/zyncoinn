@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZYN ($ZYN) | الشفافية المطلقة والمعالم الحية على Solana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            deepSpace: '#090B14',
+            cyberSlate: '#111629',
+            cyberCard: '#151C34',
+            neonCyan: '#00F0FF',
+            electricViolet: '#8A2BE2',
+            verifiedEmerald: '#00E676',
+          },
+          boxShadow: {
+            cyanGlow: '0 0 28px rgba(0, 240, 255, 0.35)',
+            violetGlow: '0 0 28px rgba(138, 43, 226, 0.35)',
+            emeraldGlow: '0 0 22px rgba(0, 230, 118, 0.3)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090B14;
+      color: #F8FAFC;
+    }
+
+    /* Cyberpunk grid background */
+    .cyber-grid-bg {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(138, 43, 226, 0.045) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism panel */
+    .glass-slate {
+      background: rgba(17, 22, 41, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Orbital ring animations for Hero centerpiece */
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes floatCoin {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-orbit-slow {
+      animation: orbitSpin 18s linear infinite;
+    }
+    .animate-orbit-reverse {
+      animation: orbitSpinReverse 12s linear infinite;
+    }
+    .animate-float-coin {
+      animation: floatCoin 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-deepSpace text-slate-100 font-sans antialiased selection:bg-neonCyan selection:text-deepSpace overflow-x-hidden">
+  <!-- Ambient Background Layers -->
+  <div class="pointer-events-none fixed inset-0 z-0 cyber-grid-bg">
+    <div class="absolute -top-36 right-1/4 h-[26rem] w-[26rem] rounded-full bg-neonCyan/10 blur-[140px]"></div>
+    <div class="absolute top-1/3 left-1/5 h-[28rem] w-[28rem] rounded-full bg-electricViolet/15 blur-[150px]"></div>
+    <div class="absolute bottom-10 right-1/3 h-80 w-80 rounded-full bg-verifiedEmerald/10 blur-[130px]"></div>
+  </div>
+
+  <!-- 1. Sticky Navbar -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-deepSpace/85 backdrop-blur-lg">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#top" class="group flex items-center gap-3 shrink-0">
+        <div class="relative h-11 w-11 rounded-full p-[2px] bg-gradient-to-tr from-neonCyan via-electricViolet to-verifiedEmerald shadow-cyanGlow transition-transform duration-300 group-hover:scale-105">
+          <img
+            src="./image_generation_content/6515646814967105894"
+            alt="ZYN ($ZYN) Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/120x120/111629/00f0ff?text=ZYN';"
+            class="h-full w-full rounded-full object-cover bg-deepSpace"
+          />
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display text-lg font-extrabold tracking-tight text-white">ZYN</span>
+            <span class="rounded-md border border-neonCyan/30 bg-neonCyan/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-neonCyan">
+              $ZYN
+            </span>
+          </div>
+          <span class="block text-[11px] font-medium text-slate-400" data-i18n="navSubtitle">
+            إثبات الالتزام الحي • Solana
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Smooth Scroll Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 lg:flex">
+        <a href="#about" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan" data-i18n="navAbout">عن العملة</a>
+        <a href="#updates" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan" data-i18n="navUpdates">المنشورات والتحديثات</a>
+        <a href="#transparency" class="text-sm font-semibold text-slate-300 transition hover:text-verifiedEmerald" data-i18n="navTransparency">لوحة الشفافية</a>
+        <a href="#milestones" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan" data-i18n="navMilestones">المعالم الحية</a>
+        <a href="#roadmap" class="text-sm font-semibold text-slate-300 transition hover:text-electricViolet" data-i18n="navRoadmap">خارطة الطريق</a>
+        <a href="#faq" class="text-sm font-semibold text-slate-300 transition hover:text-neonCyan" data-i18n="navFaq">الأسئلة الشائعة</a>
+      </nav>
+
+      <!-- Actions: Language Switcher + Admin + Buy Button + Mobile Toggle -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Bilingual Toggle (AR / EN) -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          aria-label="Switch Language"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-cyberSlate px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-neonCyan/60 hover:text-neonCyan"
+        >
+          <svg class="h-4 w-4 text-neonCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="langToggleLabel">English</span>
+        </button>
+
+        <!-- Discreet Admin Login / Control Panel Trigger -->
+        <button
+          id="openAdminBtn"
+          type="button"
+          aria-label="Admin Portal"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-electricViolet/45 bg-electricViolet/15 px-3 py-2 text-xs font-bold text-purple-200 transition hover:border-electricViolet hover:bg-electricViolet/30"
+        >
+          <svg class="h-4 w-4 text-neonCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="adminNavLabel" data-i18n="navAdmin">الإدارة</span>
+        </button>
+
+        <!-- Primary Navbar Buy Button -->
+        <a
+          href="https://pump.fun"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-neonCyan to-verifiedEmerald px-4 py-2 text-xs font-extrabold text-deepSpace shadow-cyanGlow transition hover:brightness-110"
+        >
+          <span data-i18n="navBuyBtn">شراء على pump.fun</span>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-cyberSlate p-2.5 text-slate-200 transition hover:border-neonCyan/50 hover:text-neonCyan lg:hidden"
+        >
+          <svg id="menuIconOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-cyberSlate/95 px-4 py-4 lg:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#about" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-neonCyan" data-i18n="navAbout">عن العملة</a>
+        <a href="#updates" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-neonCyan" data-i18n="navUpdates">المنشورات والتحديثات</a>
+        <a href="#transparency" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-verifiedEmerald" data-i18n="navTransparency">لوحة الشفافية</a>
+        <a href="#milestones" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-neonCyan" data-i18n="navMilestones">المعالم الحية</a>
+        <a href="#roadmap" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-electricViolet" data-i18n="navRoadmap">خارطة الطريق</a>
+        <a href="#faq" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-neonCyan" data-i18n="navFaq">الأسئلة الشائعة</a>
+        <button
+          type="button"
+          id="mobileAdminBtn"
+          class="mobile-nav-link flex items-center gap-2 rounded-xl border border-electricViolet/40 bg-electricViolet/15 px-3 py-2.5 text-sm font-bold text-purple-200"
+        >
+          <span data-i18n="navAdmin">الإدارة</span>
+        </button>
+        <a
+          href="https://pump.fun"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neonCyan to-verifiedEmerald px-4 py-3 text-sm font-extrabold text-deepSpace"
+          data-i18n="navBuyBtn"
+        >
+          شراء على pump.fun
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- 2. Hero Section -->
+    <section class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 lg:px-8 lg:pt-20">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <!-- Hero Text & Actions Column -->
+        <div class="space-y-6 lg:col-span-7">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-verifiedEmerald/35 bg-verifiedEmerald/10 px-3.5 py-1.5 text-xs font-bold text-verifiedEmerald">
+            <span class="h-2 w-2 rounded-full bg-verifiedEmerald animate-pulse"></span>
+            <span data-i18n="heroBadge">إطلاق عادل على شبكة SOLANA عبر PUMP.FUN</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-baseline gap-3">
+              <h1 class="font-display text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+                ZYN
+              </h1>
+              <span class="font-mono text-2xl font-extrabold text-neonCyan sm:text-3xl">($ZYN)</span>
+            </div>
+
+            <h2
+              class="text-2xl font-extrabold leading-snug bg-gradient-to-r from-neonCyan via-white to-electricViolet bg-clip-text text-transparent sm:text-3xl lg:text-4xl"
+              data-i18n="heroHeadline"
+            >
+              الشفافية المطلقة والمعالم الحية
+            </h2>
+
+            <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n="heroSubheadline">
+              معيار جديد للنزاهة على شبكة سولانا عبر إطار <strong class="text-white">Live Proof-of-Commitment</strong> — نستبدل الوعود الغامضة بإجراءات موثقة لحظياً على البلوكشين، محفظة مطور معلنة، وقفل زمني قابل للتحقق.
+            </p>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a
+              href="https://pump.fun"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-neonCyan to-verifiedEmerald px-5 py-3.5 text-sm font-extrabold text-deepSpace shadow-cyanGlow transition hover:brightness-110 active:scale-[0.99]"
+            >
+              <span data-i18n="ctaBuy">تداول على pump.fun</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+
+            <a
+              href="https://x.com/COINZYN"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl border border-electricViolet/60 bg-electricViolet/15 px-5 py-3.5 text-sm font-bold text-white shadow-violetGlow transition hover:border-electricViolet hover:bg-electricViolet/25 active:scale-[0.99]"
+            >
+              <svg class="h-4 w-4 text-neonCyan" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span data-i18n="ctaX">حساب X الرسمي (@COINZYN)</span>
+            </a>
+
+            <a
+              id="heroSolscanLink"
+              href="https://solscan.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-cyberSlate px-5 py-3.5 text-sm font-bold text-slate-200 transition hover:border-verifiedEmerald/60 hover:text-verifiedEmerald active:scale-[0.99]"
+            >
+              <svg class="h-4 w-4 text-verifiedEmerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span data-i18n="ctaSolscan">فحص على Solscan</span>
+            </a>
+          </div>
+
+          <!-- Interactive Contract Address (CA) Box -->
+          <div class="glass-slate rounded-2xl border border-neonCyan/30 p-4 sm:p-5 shadow-lg">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300" data-i18n="caLabel">
+                عنوان العقد الرسمي (Contract Address - CA)
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-verifiedEmerald/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-verifiedEmerald">
+                <span class="h-1.5 w-1.5 rounded-full bg-verifiedEmerald"></span>
+                Solana SPL
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <code
+                id="contractAddress"
+                dir="ltr"
+                class="block w-full break-all rounded-xl border border-white/10 bg-deepSpace/90 px-3.5 py-2.5 font-mono text-xs text-neonCyan sm:text-sm"
+                data-i18n="caPlaceholder"
+              >
+                [سيتم إضافة عنوان العقد الرسمي فور الإطلاق على pump.fun]
+              </code>
+
+              <button
+                id="copyCaBtn"
+                type="button"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-neonCyan/50 bg-neonCyan/15 px-4 py-2.5 text-xs font-extrabold text-neonCyan transition hover:bg-neonCyan hover:text-deepSpace"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copyBtnText" data-i18n="copyBtn">نسخ العقد</span>
+              </button>
+            </div>
+            <p id="copyFeedback" role="status" aria-live="polite" class="mt-2 min-h-[1.25rem] text-xs font-semibold text-verifiedEmerald"></p>
+          </div>
+        </div>
+
+        <!-- Hero Centerpiece Coin Logo inside Animated Orbital Neon Ring -->
+        <div class="flex flex-col items-center justify-center lg:col-span-5">
+          <div class="relative flex h-72 w-72 items-center justify-center sm:h-96 sm:w-96">
+            <!-- Ambient Radial Aura -->
+            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-neonCyan/25 via-electricViolet/25 to-verifiedEmerald/25 blur-2xl"></div>
+
+            <!-- Outer Dashed Orbital Ring -->
+            <div class="animate-orbit-slow absolute inset-0 rounded-full border-2 border-dashed border-neonCyan/40">
+              <span class="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full bg-neonCyan shadow-cyanGlow"></span>
+              <span class="absolute -bottom-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-verifiedEmerald shadow-emeraldGlow"></span>
+            </div>
+
+            <!-- Middle Reverse Orbital Ring -->
+            <div class="animate-orbit-reverse absolute inset-5 rounded-full border border-electricViolet/50">
+              <span class="absolute top-1/2 -right-2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-electricViolet shadow-violetGlow"></span>
+              <span class="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rounded-full bg-neonCyan"></span>
+            </div>
+
+            <!-- Coin Emblem Container (Full Straight-On Coin) -->
+            <div class="animate-float-coin relative z-10 h-52 w-52 rounded-full bg-gradient-to-tr from-neonCyan via-electricViolet to-verifiedEmerald p-1.5 shadow-cyanGlow sm:h-64 sm:w-64">
+              <div class="h-full w-full overflow-hidden rounded-full bg-deepSpace">
+                <img
+                  src="./image_generation_content/6515646814967105894"
+                  alt="ZYN ($ZYN) Official Coin Emblem"
+                  onerror="this.onerror=null;this.src='https://placehold.co/512x512/111629/00f0ff?text=ZYN+%24ZYN';"
+                  class="h-full w-full rounded-full object-cover"
+                />
+              </div>
+            </div>
+
+            <!-- Floating Status Pill -->
+            <div class="absolute -bottom-3 z-20 flex items-center gap-2 rounded-full border border-verifiedEmerald/40 bg-cyberSlate/95 px-4 py-1.5 shadow-lg">
+              <span class="h-2 w-2 rounded-full bg-verifiedEmerald animate-ping"></span>
+              <span class="font-mono text-xs font-bold text-white">ZYN • $ZYN</span>
+              <span class="font-mono text-[11px] font-semibold text-verifiedEmerald">VERIFIED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Live Transparency & Security Dashboard (لوحة الشفافية الحية) -->
+    <section id="transparency" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-verifiedEmerald">
+            01 / LIVE TRANSPARENCY DASHBOARD
+          </span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="transTitle">
+            لوحة الشفافية والأمان الحية
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-slate-400" data-i18n="transSubtitle">
+          كل مؤشر أمان موثق على البلوكشين وقابل للتحقق الفوري قبل اتخاذ أي قرار تداول.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Card 1: Public Dev Wallet -->
+        <article class="glass-slate flex flex-col justify-between rounded-3xl border border-verifiedEmerald/30 p-6 transition hover:-translate-y-1 hover:border-verifiedEmerald">
+          <div>
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-verifiedEmerald/15 px-3 py-1 font-mono text-[11px] font-bold text-verifiedEmerald">
+                <span class="h-1.5 w-1.5 rounded-full bg-verifiedEmerald"></span>
+                ANTI-BUNDLE
+              </span>
+              <svg class="h-5 w-5 text-verifiedEmerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="tCard1Title">محفظة المطور المعلنة</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300" data-i18n="tCard1Desc">
+              حصة مطور شفافة بين <strong class="text-neonCyan">1% – 3%</strong> كحد أقصى بدون تجميع محافظ خفية (Anti-Bundle Verified) لضمان عدالة التوزيع.
+            </p>
+          </div>
+          <a
+            id="devWalletLink"
+            href="https://solscan.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-verifiedEmerald hover:underline"
+          >
+            <span data-i18n="tCard1Link">عرض المحفظة على Solscan</span>
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- Card 2: Streamflow Lock -->
+        <article class="glass-slate flex flex-col justify-between rounded-3xl border border-verifiedEmerald/30 p-6 transition hover:-translate-y-1 hover:border-verifiedEmerald">
+          <div>
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-verifiedEmerald/15 px-3 py-1 font-mono text-[11px] font-bold text-verifiedEmerald">
+                <span class="h-1.5 w-1.5 rounded-full bg-verifiedEmerald"></span>
+                TIME-LOCKED
+              </span>
+              <svg class="h-5 w-5 text-verifiedEmerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="tCard2Title">قفل حصة المطور (Streamflow)</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300" data-i18n="tCard2Desc">
+              قفل زمني موثق لحصة المطور عبر بروتوكول <strong class="text-white">Streamflow</strong> فور الإطلاق لمنع البيع المفاجئ وبناء ثقة طويلة الأمد.
+            </p>
+          </div>
+          <a
+            id="streamflowLockLink"
+            href="https://app.streamflow.finance"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-verifiedEmerald hover:underline"
+          >
+            <span data-i18n="tCard2Link">رابط إثبات القفل (قريباً)</span>
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- Card 3: Fair Launch on pump.fun -->
+        <article class="glass-slate flex flex-col justify-between rounded-3xl border border-verifiedEmerald/30 p-6 transition hover:-translate-y-1 hover:border-verifiedEmerald">
+          <div>
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-verifiedEmerald/15 px-3 py-1 font-mono text-[11px] font-bold text-verifiedEmerald">
+                <span class="h-1.5 w-1.5 rounded-full bg-verifiedEmerald"></span>
+                0% PRESALE
+              </span>
+              <svg class="h-5 w-5 text-verifiedEmerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="tCard3Title">إطلاق عادل على pump.fun</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300" data-i18n="tCard3Desc">
+              <strong class="text-neonCyan">0%</strong> بيع مسبق و <strong class="text-neonCyan">0%</strong> ضرائب فريق. تسعير شفاف بالكامل عبر منحنى <strong class="text-white">Bonding Curve</strong>.
+            </p>
+          </div>
+          <a
+            href="https://pump.fun"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-verifiedEmerald hover:underline"
+          >
+            <span data-i18n="tCard3Link">متابعة منحنى pump.fun</span>
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- Card 4: Security Notice -->
+        <article class="glass-slate flex flex-col justify-between rounded-3xl border border-amber-400/35 p-6 transition hover:-translate-y-1 hover:border-amber-400">
+          <div>
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 font-mono text-[11px] font-bold text-amber-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+                SECURITY ALERT
+              </span>
+              <svg class="h-5 w-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="tCard4Title">تنبيه الأمان والتحقق</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300" data-i18n="tCard4Desc">
+              تحقق دائماً من مطابقة عنوان العقد الرسمي (CA) من هذا الموقع أو التغريدة المثبتة على حساب X الرسمي (<span class="font-mono text-neonCyan">@COINZYN</span>) فقط لتجنب العقود المقلدة.
+            </p>
+          </div>
+          <a
+            href="https://x.com/COINZYN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-amber-300 hover:underline"
+          >
+            <span data-i18n="tCard4Link">التحقق عبر حساب @COINZYN الرسمي</span>
+            <span>↗</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Professional About ZYN Section -->
+    <section id="about" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-neonCyan">
+            02 / PROFESSIONAL OVERVIEW — ABOUT ZYN ($ZYN)
+          </span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="aboutTitle">
+            نبذة احترافية عن ZYN ($ZYN)
+          </h2>
+        </div>
+        <a
+          href="https://x.com/COINZYN"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 self-start rounded-xl border border-neonCyan/35 bg-neonCyan/10 px-4 py-2 font-mono text-xs font-bold text-neonCyan transition hover:bg-neonCyan hover:text-deepSpace sm:self-auto"
+        >
+          <span>@COINZYN</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- Editable Bilingual Professional Manifesto Card -->
+      <div class="glass-slate mb-8 rounded-3xl border border-neonCyan/30 p-6 sm:p-9 shadow-lg">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="space-y-4 lg:col-span-8">
+            <div class="inline-flex items-center gap-2 rounded-full border border-electricViolet/40 bg-electricViolet/15 px-3 py-1 font-mono text-[11px] font-bold text-purple-200">
+              <span>LIVE PROOF-OF-COMMITMENT • SOLANA ECOSYSTEM</span>
+            </div>
+            <h3 id="aboutDynamicHeading" class="text-2xl font-black leading-snug text-white sm:text-3xl">
+              معيار جديد للنزاهة والشفافية الفورية في عالم الأصول الرقمية
+            </h3>
+            <p id="aboutDynamicBody" class="text-base leading-relaxed text-slate-300">
+              تُعد عملة ZYN ($ZYN) نموذجاً حديثاً ومبتكراً على شبكة Solana فائقة السرعة، صُممت خصيصاً لإنهاء عصر الوعود الغامضة وإرساء مبدأ «إثبات الالتزام الحي» (Live Proof-of-Commitment). بدلاً من الاعتماد على وعود مستقبلية غير مضمونة، ترتكز ZYN على بنية انعدام الثقة (Zero-Trust Architecture) حيث يتم توثيق حصة المطور، عقود القفل الزمني عبر Streamflow، والمعالم التطويرية مباشرة على البلوكشين أمام جميع المتداولين لحظة بلحظة.
+            </p>
+            <p id="aboutDynamicSubBody" class="text-sm leading-relaxed text-slate-400">
+              تجمع ZYN بين الزخم المجتمعي السريع على منصة pump.fun والانضباط التقني والأمني الصارم، مما يمنح المتداولين بيئة عادلة خالية من المحافظ الخفية (Anti-Bundle) ومدعومة بتحديثات مستمرة عبر حسابنا الرسمي على منصة X (@COINZYN).
+            </p>
+          </div>
+
+          <!-- Key Token Metrics Summary -->
+          <div class="grid grid-cols-2 gap-3.5 lg:col-span-4">
+            <div class="rounded-2xl border border-white/10 bg-deepSpace/80 p-4">
+              <span class="font-mono text-[11px] text-slate-400">NETWORK</span>
+              <p class="mt-1 font-display text-lg font-extrabold text-neonCyan">Solana</p>
+              <span class="text-[11px] text-slate-400" data-i18n="statNetSub">سرعة فائقة ورسوم شبه معدومة</span>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-deepSpace/80 p-4">
+              <span class="font-mono text-[11px] text-slate-400">LAUNCHPAD</span>
+              <p class="mt-1 font-display text-lg font-extrabold text-verifiedEmerald">pump.fun</p>
+              <span class="text-[11px] text-slate-400" data-i18n="statLaunchSub">إطلاق عادل 100%</span>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-deepSpace/80 p-4">
+              <span class="font-mono text-[11px] text-slate-400">DEV ALLOCATION</span>
+              <p class="mt-1 font-display text-lg font-extrabold text-purple-300">1% – 3%</p>
+              <span class="text-[11px] text-slate-400" data-i18n="statDevSub">معلنة ومقفلة زمنياً</span>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-deepSpace/80 p-4">
+              <span class="font-mono text-[11px] text-slate-400">OFFICIAL X</span>
+              <p class="mt-1 font-mono text-sm font-extrabold text-white">@COINZYN</p>
+              <span class="text-[11px] text-verifiedEmerald" data-i18n="statXSub">القناة الرسمية المعتمدة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Pillars -->
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <!-- Pillar 1 -->
+        <div class="glass-slate rounded-3xl border border-neonCyan/25 p-7 transition hover:border-neonCyan/60">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-neonCyan/15 text-neonCyan">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <span class="font-mono text-xs font-bold text-neonCyan">ZERO-TRUST ARCHITECTURE</span>
+          <h3 class="mt-1.5 text-xl font-extrabold text-white" data-i18n="pillar1Title">بنية انعدام الثقة</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="pillar1Desc">
+            إزالة مخاوف التلاعب والمحافظ المخفية من اللحظة الأولى عبر إتاحة بيانات حصة المطور وقفل السيولة للتحقق الفوري والمباشر على البلوكشين.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="glass-slate rounded-3xl border border-electricViolet/30 p-7 transition hover:border-electricViolet/70">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-electricViolet/20 text-purple-300">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="font-mono text-xs font-bold text-purple-300">LIVE MILESTONES</span>
+          <h3 class="mt-1.5 text-xl font-extrabold text-white" data-i18n="pillar2Title">المعالم الحية</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="pillar2Desc">
+            نمو ZYN مرتبط بخطوات ملموسة ومعلنة تُنفَّذ أمام أعين المتداولين وتُوثَّق بروابط معاملات حقيقية عند كل محطة سعرية.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="glass-slate rounded-3xl border border-verifiedEmerald/25 p-7 transition hover:border-verifiedEmerald/60">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-verifiedEmerald/15 text-verifiedEmerald">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <span class="font-mono text-xs font-bold text-verifiedEmerald">COMMUNITY-CENTRIC GROWTH</span>
+          <h3 class="mt-1.5 text-xl font-extrabold text-white" data-i18n="pillar3Title">نمو يقوده المجتمع</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="pillar3Desc">
+            بناء ثقافة تداول واعية يتشارك فيها المجتمع صناعة الزخم والمحتوى والرقابة المفتوحة على كل خطوة ينفذها المشروع.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5. Dynamic Project Updates & Media Feed -->
+    <section id="updates" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-verifiedEmerald">
+            03 / OFFICIAL UPDATES &amp; MEDIA FEED
+          </span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="updatesTitle">
+            منشورات وتحديثات ZYN الرسمية
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-400" data-i18n="updatesSubtitle">
+            آخر الإعلانات، إثباتات الشفافية، والصور الرسمية المنشورة من فريق إدارة ZYN ($ZYN).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href="https://x.com/COINZYN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-cyberSlate px-4 py-2.5 text-xs font-bold text-slate-200 transition hover:border-neonCyan hover:text-neonCyan"
+          >
+            <svg class="h-3.5 w-3.5 text-neonCyan" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span data-i18n="updatesFollowX">تابعنا على @COINZYN</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dynamic Posts Grid Container -->
+      <div id="postsGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Posts rendered dynamically from JS / localStorage -->
+      </div>
+    </section>
+
+    <!-- 5. Live Milestones Tracker -->
+    <section id="milestones" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-neonCyan">
+            04 / LIVE MILESTONES TRACKER
+          </span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="mileTitle">
+            نظام المعالم الحية (Live Proof-of-Commitment)
+          </h2>
+        </div>
+
+        <!-- Interactive Milestone Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-milestone-filter="all"
+            class="milestone-filter-btn rounded-xl border border-neonCyan bg-neonCyan/20 px-3.5 py-1.5 text-xs font-bold text-neonCyan transition"
+            data-i18n="filterAll"
+          >
+            جميع المعالم (4)
+          </button>
+          <button
+            type="button"
+            data-milestone-filter="upcoming"
+            class="milestone-filter-btn rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-1.5 text-xs font-bold text-slate-300 transition hover:border-electricViolet"
+            data-i18n="filterNext"
+          >
+            المعالم القادمة
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="glass-slate mb-8 rounded-3xl border border-white/10 p-6">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-white" data-i18n="progressLabel">
+            تقدم الإطلاق وتنفيذ الالتزامات الحية
+          </span>
+          <span class="font-mono text-xs font-bold text-neonCyan" data-i18n="progressStatus">
+            STAGE 01 — READY FOR PUMP.FUN LAUNCH
+          </span>
+        </div>
+        <div class="h-3 w-full overflow-hidden rounded-full bg-deepSpace p-0.5 border border-white/10">
+          <div class="h-full w-1/4 rounded-full bg-gradient-to-r from-neonCyan via-electricViolet to-verifiedEmerald shadow-cyanGlow transition-all duration-500"></div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Milestone Cards -->
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Milestone 1 -->
+        <div class="milestone-card glass-slate rounded-3xl border border-verifiedEmerald/40 p-6" data-status="active">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-lg bg-verifiedEmerald/15 px-3 py-1 font-mono text-xs font-bold text-verifiedEmerald">
+              MILESTONE 01 • LAUNCH
+            </span>
+            <span class="font-mono text-xs font-semibold text-verifiedEmerald" data-i18n="m1Badge">
+              ساعة الصفر
+            </span>
+          </div>
+          <h3 class="mt-4 text-xl font-extrabold text-white" data-i18n="m1Title">
+            الإطلاق النظيف وإثبات قفل المطور (Dev Lock Proof)
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="m1Desc">
+            نشر العقد الرسمي (CA) فور الإنشاء على pump.fun وتنفيذ قفل زمني لحصة المطور عبر Streamflow مع نشر رابط المعاملة في التغريدة المثبتة.
+          </p>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="milestone-card glass-slate rounded-3xl border border-white/10 p-6" data-status="upcoming">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-lg bg-neonCyan/15 px-3 py-1 font-mono text-xs font-bold text-neonCyan">
+              MILESTONE 02 • 50% CURVE
+            </span>
+            <span class="font-mono text-xs font-semibold text-slate-400" data-i18n="m2Badge">
+              منتصف المنحنى
+            </span>
+          </div>
+          <h3 class="mt-4 text-xl font-extrabold text-white" data-i18n="m2Title">
+            حرق رمزي موثق ومكافآت مجتمع ZYN
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="m2Desc">
+            عند بلوغ 50% من منحنى التسعير (Bonding Curve)، يتم تنفيذ معاملة حرق رمزي موثقة أو توزيع مكافآت لأفضل صناع المحتوى والميمز على X.
+          </p>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="milestone-card glass-slate rounded-3xl border border-white/10 p-6" data-status="upcoming">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-lg bg-electricViolet/20 px-3 py-1 font-mono text-xs font-bold text-purple-300">
+              MILESTONE 03 • 100% GRADUATION
+            </span>
+            <span class="font-mono text-xs font-semibold text-slate-400" data-i18n="m3Badge">
+              اكتمال المنحنى
+            </span>
+          </div>
+          <h3 class="mt-4 text-xl font-extrabold text-white" data-i18n="m3Title">
+            الانتقال للتداول الحر وتوثيق DEX Screener
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="m3Desc">
+            بعد اكتمال منحنى pump.fun وانتقال السيولة تلقائياً إلى DEX، يتم تحديث وتوثيق ملف العملة الرسمي على DEX Screener فوراً.
+          </p>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="milestone-card glass-slate rounded-3xl border border-white/10 p-6" data-status="upcoming">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-lg bg-verifiedEmerald/15 px-3 py-1 font-mono text-xs font-bold text-verifiedEmerald">
+              MILESTONE 04 • EXPANSION
+            </span>
+            <span class="font-mono text-xs font-semibold text-slate-400" data-i18n="m4Badge">
+              ما بعد الإدراج
+            </span>
+          </div>
+          <h3 class="mt-4 text-xl font-extrabold text-white" data-i18n="m4Title">
+            تفعيل خزينة المجتمع المعلنة (Community Treasury)
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="m4Desc">
+            تخصيص محفظة شفافية معلنة لدعم الحملات المجتمعية المستمرة ومسابقات التفاعل مع نشر تقارير دورية بروابط Solscan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3-Phase Tactical Roadmap -->
+    <section id="roadmap" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-electricViolet">
+          05 / 3-PHASE TACTICAL ROADMAP
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="roadTitle">
+          خارطة الطريق التكتيكية (3 مراحل)
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Phase 1 -->
+        <div class="glass-slate relative overflow-hidden rounded-3xl border border-neonCyan/30 p-7">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="rounded-xl bg-neonCyan/15 px-3 py-1 font-mono text-xs font-extrabold text-neonCyan">
+              PHASE 01 • -24H
+            </span>
+            <span class="text-xs font-bold text-slate-400" data-i18n="p1Tag">قبل الإطلاق</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-white" data-i18n="p1Title">
+            التهيئة الصامتة وبناء الهوية
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-neonCyan"></span>
+              <span data-i18n="p1Item1">تفعيل الموقع الرسمي وحساب X بالهوية البصرية الموحدة لـ ZYN ($ZYN).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-neonCyan"></span>
+              <span data-i18n="p1Item2">نشر محتوى تشويقي يشرح نظام المعالم الحية بدون نشر أي عقد مسبق لمنع البوتات.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-neonCyan"></span>
+              <span data-i18n="p1Item3">تجهيز محفظة إطلاق نظيفة ومعلنة على شبكة سولانا.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="glass-slate relative overflow-hidden rounded-3xl border border-verifiedEmerald/35 p-7">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="rounded-xl bg-verifiedEmerald/15 px-3 py-1 font-mono text-xs font-extrabold text-verifiedEmerald">
+              PHASE 02 • ZERO HOUR
+            </span>
+            <span class="text-xs font-bold text-slate-400" data-i18n="p2Tag">أول 60 دقيقة</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-white" data-i18n="p2Title">
+            ساعة الصفر والإطلاق النظيف
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-verifiedEmerald"></span>
+              <span data-i18n="p2Item1">إطلاق العملة على pump.fun مع الشعار الرسمي وروابط الموقع وحساب X.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-verifiedEmerald"></span>
+              <span data-i18n="p2Item2">تحديث عنوان العقد (CA) فوراً في الموقع وتثبيته في أعلى حساب X.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-verifiedEmerald"></span>
+              <span data-i18n="p2Item3">تنفيذ قفل حصة المطور ونشر رابط الإثبات مع الالتزام بعدم البيع خلال المنحنى.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="glass-slate relative overflow-hidden rounded-3xl border border-electricViolet/35 p-7">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="rounded-xl bg-electricViolet/20 px-3 py-1 font-mono text-xs font-extrabold text-purple-300">
+              PHASE 03 • POST-CURVE
+            </span>
+            <span class="text-xs font-bold text-slate-400" data-i18n="p3Tag">ما بعد المنحنى</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-white" data-i18n="p3Title">
+            ما بعد الـ Bonding Curve والتوسع
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-electricViolet"></span>
+              <span data-i18n="p3Item1">تحديث وتوثيق بيانات ZYN على DEX Screener فور انتقال السيولة.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-electricViolet"></span>
+              <span data-i18n="p3Item2">تفعيل المعالم المجتمعية ومسابقات صناعة المحتوى على X.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-electricViolet"></span>
+              <span data-i18n="p3Item3">نشر تقارير شفافية مستمرة لجميع المعاملات على البلوكشين.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ & Risk Disclaimer -->
+    <section id="faq" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-neonCyan">
+          06 / FAQ &amp; RISK DISCLAIMER
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="faqTitle">
+          الأسئلة الشائعة وإخلاء المسؤولية
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Interactive FAQ Accordion -->
+        <div class="space-y-4 lg:col-span-7">
+          <details open class="glass-slate group rounded-2xl border border-white/10 p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold text-white">
+              <span data-i18n="q1">كيف يمكنني شراء عملة ZYN ($ZYN) على pump.fun؟</span>
+              <span class="font-mono text-lg text-neonCyan transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="a1">
+              قم بتوصيل محفظة سولانا موثوقة (مثل Phantom أو Solflare) تحتوي على رصيد SOL، ثم تأكد من مطابقة عنوان العقد الرسمي (CA) الموجود أعلى هذه الصفحة أو في التغريدة المثبتة على حساب X قبل تنفيذ عملية الشراء على pump.fun.
+            </p>
+          </details>
+
+          <details class="glass-slate group rounded-2xl border border-white/10 p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold text-white">
+              <span data-i18n="q2">كيف أتحقق من قفل حصة المطور ومحفظته المعلنة؟</span>
+              <span class="font-mono text-lg text-verifiedEmerald transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="a2">
+              من خلال قسم "لوحة الشفافية الحية" في هذا الموقع، نوفر رابط محفظة المطور على مستكشف Solscan ورابط عقد القفل الزمني على Streamflow للتحقق المباشر على البلوكشين في أي وقت.
+            </p>
+          </details>
+
+          <details class="glass-slate group rounded-2xl border border-white/10 p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold text-white">
+              <span data-i18n="q3">أين أجد عنوان العقد الرسمي (CA) لتجنب العملات المقلدة؟</span>
+              <span class="font-mono text-lg text-electricViolet transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="a3">
+              يتم نشر عنوان العقد الرسمي حصرياً في صندوق العقد أعلى هذا الموقع وفي التغريدة المثبتة بحساب X الرسمي (@COINZYN). لا تتعامل مع أي عنوان يُنشر في التعليقات أو الرسائل الخاصة.
+            </p>
+          </details>
+        </div>
+
+        <!-- Bilingual Risk Disclaimer Box -->
+        <aside class="rounded-3xl border border-amber-400/35 bg-amber-500/10 p-6 sm:p-7 lg:col-span-5">
+          <div class="flex items-center gap-2.5 text-amber-300">
+            <svg class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <h3 class="text-base font-extrabold uppercase tracking-wide" data-i18n="riskTitle">
+              إخلاء المسؤولية وتحذير المخاطر (Risk Disclaimer)
+            </h3>
+          </div>
+
+          <p class="mt-3 text-sm leading-relaxed text-amber-100/95" data-i18n="riskAr">
+            تداول العملات الرقمية، وخاصة الإطلاقات الجديدة على منصات مثل pump.fun، ينطوي على تقلبات حادة ومخاطر عالية قد تصل إلى خسارة كامل رأس المال. عملة ZYN ($ZYN) هي تجربة مجتمعية للشفافية ولا تمثل أداة استثمارية أو وعداً بأرباح مالية. قم دائماً بأبحاثك الخاصة (DYOR) ولا تستثمر أموالاً لا يمكنك تحمل خسارتها.
+          </p>
+
+          <p dir="ltr" class="mt-4 border-t border-amber-400/20 pt-3 text-left text-xs leading-relaxed text-amber-200/85">
+            <strong>EN Notice:</strong> Cryptocurrency trading on pump.fun carries extreme volatility and high risk of capital loss. ZYN ($ZYN) is a community experiment in on-chain transparency and does not constitute financial advice or guaranteed returns. Always DYOR and verify the official Contract Address before trading.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="relative z-10 border-t border-white/10 bg-cyberSlate/90">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+        <!-- Brand & Emblem -->
+        <div class="flex items-center gap-3.5">
+          <img
+            src="./image_generation_content/6515646814967105894"
+            alt="ZYN ($ZYN) Emblem"
+            onerror="this.onerror=null;this.src='https://placehold.co/120x120/111629/00f0ff?text=ZYN';"
+            class="h-12 w-12 rounded-full border border-neonCyan/50 object-cover shadow-cyanGlow"
+          />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-lg font-extrabold text-white">ZYN</span>
+              <span class="font-mono text-xs font-bold text-neonCyan">$ZYN</span>
+            </div>
+            <p class="mt-0.5 text-xs text-slate-400" data-i18n="footerTagline">
+              الشفافية المطلقة والمعالم الحية على شبكة Solana
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://x.com/COINZYN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl border border-white/10 bg-deepSpace/80 px-3.5 py-2 font-mono text-xs font-bold text-slate-200 transition hover:border-electricViolet hover:text-purple-300"
+          >
+            X (@COINZYN) ↗
+          </a>
+          <a
+            href="https://solscan.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl border border-white/10 bg-deepSpace/80 px-3.5 py-2 font-mono text-xs font-bold text-slate-200 transition hover:border-verifiedEmerald hover:text-verifiedEmerald"
+          >
+            Solscan ↗
+          </a>
+          <a
+            href="https://dexscreener.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl border border-white/10 bg-deepSpace/80 px-3.5 py-2 font-mono text-xs font-bold text-slate-200 transition hover:border-neonCyan hover:text-neonCyan"
+          >
+            DEX Screener ↗
+          </a>
+          <button
+            type="button"
+            id="footerAdminBtn"
+            class="rounded-xl border border-electricViolet/35 bg-electricViolet/10 px-3.5 py-2 font-mono text-xs font-bold text-purple-200 transition hover:border-electricViolet hover:bg-electricViolet/25"
+            data-i18n="navAdmin"
+          >
+            الإدارة
+          </button>
+        </div>
+
+        <!-- Footer Copyable CA -->
+        <button
+          id="footerCopyCaBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-neonCyan/35 bg-neonCyan/10 px-4 py-2.5 font-mono text-xs font-bold text-neonCyan transition hover:bg-neonCyan hover:text-deepSpace"
+        >
+          <span data-i18n="footerCopyCa">نسخ عنوان العقد (CA)</span>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <p data-i18n="copyright">© 2026 ZYN ($ZYN). جميع الحقوق محفوظة.</p>
+        <p class="font-mono text-[11px] text-slate-500">SOLANA • PUMP.FUN • LIVE PROOF-OF-COMMITMENT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 translate-y-6 opacity-0 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 rounded-2xl border border-verifiedEmerald/50 bg-cyberSlate/95 px-4 py-3 text-xs font-bold text-white shadow-emeraldGlow backdrop-blur-md">
+      <span class="h-2.5 w-2.5 rounded-full bg-verifiedEmerald"></span>
+      <span id="toastMessage">تم النسخ بنجاح!</span>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN & PASSWORD RESET MODAL -->
+  <div
+    id="adminAuthModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="authModalTitle"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+  >
+    <div class="glass-slate relative w-full max-w-md rounded-3xl border border-electricViolet/50 p-6 sm:p-8 shadow-violetGlow">
+      <button
+        type="button"
+        id="closeAuthModalBtn"
+        aria-label="Close Modal"
+        class="absolute top-4 left-4 rounded-xl border border-white/10 bg-deepSpace/80 p-2 text-slate-400 transition hover:border-neonCyan hover:text-neonCyan"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Login View -->
+      <div id="loginView">
+        <div class="mb-6 flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-electricViolet/20 text-neonCyan border border-electricViolet/40">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="authModalTitle" class="text-xl font-extrabold text-white" data-i18n="loginTitle">
+              تسجيل دخول الإدارة
+            </h3>
+            <p class="text-xs text-slate-400" data-i18n="loginSub">
+              إدارة المحتوى، المنشورات، وإعدادات ZYN ($ZYN)
+            </p>
+          </div>
+        </div>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label for="loginUsername" class="mb-1.5 block text-xs font-bold text-slate-300" data-i18n="usernameLabel">
+              اسم المستخدم
+            </label>
+            <input
+              id="loginUsername"
+              type="text"
+              dir="ltr"
+              required
+              autocomplete="username"
+              placeholder="watan"
+              class="w-full rounded-xl border border-white/15 bg-deepSpace/90 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="loginPassword" class="mb-1.5 block text-xs font-bold text-slate-300" data-i18n="passwordLabel">
+              كلمة السر
+            </label>
+            <input
+              id="loginPassword"
+              type="password"
+              dir="ltr"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••••"
+              class="w-full rounded-xl border border-white/15 bg-deepSpace/90 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <p id="loginErrorMsg" class="hidden rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-bold text-red-300"></p>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-gradient-to-r from-neonCyan to-verifiedEmerald py-3 text-sm font-extrabold text-deepSpace shadow-cyanGlow transition hover:brightness-110"
+            data-i18n="loginSubmitBtn"
+          >
+            دخول إلى لوحة التحكم
+          </button>
+        </form>
+
+        <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
+          <button
+            type="button"
+            id="switchToResetBtn"
+            class="text-xs font-bold text-neonCyan hover:underline"
+            data-i18n="forgotPassBtn"
+          >
+            نسيت كلمة السر / إعادة تعيين كلمة السر؟
+          </button>
+        </div>
+      </div>
+
+      <!-- Password Reset View -->
+      <div id="resetPasswordView" class="hidden">
+        <div class="mb-5">
+          <h3 class="text-xl font-extrabold text-white" data-i18n="resetTitle">
+            إعادة تعيين كلمة السر
+          </h3>
+          <p class="mt-1 text-xs text-slate-400" data-i18n="resetSub">
+            أدخل اسم المستخدم ورمز الاسترداد لتعيين كلمة سر جديدة للإدارة.
+          </p>
+        </div>
+
+        <form id="adminResetForm" class="space-y-3.5">
+          <div>
+            <label for="resetUsername" class="mb-1 block text-xs font-bold text-slate-300" data-i18n="usernameLabel">
+              اسم المستخدم
+            </label>
+            <input
+              id="resetUsername"
+              type="text"
+              dir="ltr"
+              required
+              placeholder="watan"
+              class="w-full rounded-xl border border-white/15 bg-deepSpace/90 px-4 py-2.5 font-mono text-sm text-white focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <div class="mb-1 flex items-center justify-between">
+              <label for="resetRecoveryKey" class="block text-xs font-bold text-slate-300" data-i18n="recoveryKeyLabel">
+                رمز الاسترداد الأمني
+              </label>
+              <span class="font-mono text-[11px] text-verifiedEmerald">Hint: ZYN-ADMIN</span>
+            </div>
+            <input
+              id="resetRecoveryKey"
+              type="text"
+              dir="ltr"
+              required
+              placeholder="ZYN-ADMIN"
+              class="w-full rounded-xl border border-white/15 bg-deepSpace/90 px-4 py-2.5 font-mono text-sm text-white focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="resetNewPassword" class="mb-1 block text-xs font-bold text-slate-300" data-i18n="newPassLabel">
+              كلمة السر الجديدة
+            </label>
+            <input
+              id="resetNewPassword"
+              type="password"
+              dir="ltr"
+              required
+              minlength="6"
+              placeholder="••••••••••"
+              class="w-full rounded-xl border border-white/15 bg-deepSpace/90 px-4 py-2.5 font-mono text-sm text-white focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="resetConfirmPassword" class="mb-1 block text-xs font-bold text-slate-300" data-i18n="confirmPassLabel">
+              تأكيد كلمة السر الجديدة
+            </label>
+            <input
+              id="resetConfirmPassword"
+              type="password"
+              dir="ltr"
+              required
+              minlength="6"
+              placeholder="••••••••••"
+              class="w-full rounded-xl border border-white/15 bg-deepSpace/90 px-4 py-2.5 font-mono text-sm text-white focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <p id="resetFeedbackMsg" class="hidden rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-bold text-red-300"></p>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-gradient-to-r from-electricViolet to-neonCyan py-3 text-sm font-extrabold text-white shadow-violetGlow transition hover:brightness-110"
+            data-i18n="resetSubmitBtn"
+          >
+            حفظ كلمة السر الجديدة
+          </button>
+        </form>
+
+        <div class="mt-4 border-t border-white/10 pt-3">
+          <button
+            type="button"
+            id="backToLoginBtn"
+            class="text-xs font-bold text-slate-300 hover:text-neonCyan"
+            data-i18n="backToLoginBtn"
+          >
+            ← العودة إلى تسجيل الدخول
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTROL PANEL MODAL -->
+  <div
+    id="adminDashboardModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dashboardTitle"
+    class="fixed inset-0 z-[65] hidden items-center justify-center overflow-y-auto bg-black/85 p-3 sm:p-6 backdrop-blur-md"
+  >
+    <div class="glass-slate relative my-auto w-full max-w-4xl rounded-3xl border border-neonCyan/45 p-5 sm:p-8 shadow-cyanGlow max-h-[92vh] overflow-y-auto">
+      <!-- Dashboard Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="./image_generation_content/6515646814967105894"
+            alt="ZYN Admin"
+            onerror="this.onerror=null;this.src='https://placehold.co/120x120/111629/00f0ff?text=ZYN';"
+            class="h-10 w-10 rounded-full border border-neonCyan/50 object-cover"
+          />
+          <div>
+            <h3 id="dashboardTitle" class="text-lg sm:text-xl font-black text-white" data-i18n="dashTitle">
+              لوحة تحكم إدارة ZYN ($ZYN)
+            </h3>
+            <p class="font-mono text-xs text-verifiedEmerald">
+              Logged in as: <strong id="loggedAdminUser">watan</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="adminLogoutBtn"
+            class="rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-bold text-red-300 transition hover:bg-red-500 hover:text-white"
+            data-i18n="logoutBtn"
+          >
+            تسجيل خروج
+          </button>
+          <button
+            type="button"
+            id="closeDashboardBtn"
+            aria-label="Close Dashboard"
+            class="rounded-xl border border-white/15 bg-deepSpace p-2 text-slate-300 hover:border-neonCyan hover:text-neonCyan"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="mt-5 flex flex-wrap gap-2 border-b border-white/10 pb-4">
+        <button
+          type="button"
+          data-admin-tab="posts"
+          class="admin-tab-btn rounded-xl border border-neonCyan bg-neonCyan/20 px-4 py-2 text-xs font-extrabold text-neonCyan"
+          data-i18n="tabPosts"
+        >
+          1. إضافة منشورات وصور
+        </button>
+        <button
+          type="button"
+          data-admin-tab="about"
+          class="admin-tab-btn rounded-xl border border-white/15 bg-deepSpace px-4 py-2 text-xs font-bold text-slate-300 hover:border-neonCyan"
+          data-i18n="tabAbout"
+        >
+          2. تعديل النبذة الاحترافية
+        </button>
+        <button
+          type="button"
+          data-admin-tab="contract"
+          class="admin-tab-btn rounded-xl border border-white/15 bg-deepSpace px-4 py-2 text-xs font-bold text-slate-300 hover:border-neonCyan"
+          data-i18n="tabContract"
+        >
+          3. العقد وروابط الشفافية
+        </button>
+        <button
+          type="button"
+          data-admin-tab="security"
+          class="admin-tab-btn rounded-xl border border-white/15 bg-deepSpace px-4 py-2 text-xs font-bold text-slate-300 hover:border-neonCyan"
+          data-i18n="tabSecurity"
+        >
+          4. تغيير كلمة السر
+        </button>
+      </div>
+
+      <!-- TAB 1: Add & Manage Posts + Images -->
+      <div id="adminTab-posts" class="admin-tab-panel mt-6 space-y-6">
+        <form id="addPostForm" class="space-y-4 rounded-2xl border border-white/10 bg-deepSpace/75 p-5">
+          <h4 class="text-base font-extrabold text-neonCyan" data-i18n="newPostHeading">
+            نشر تحديث جديد أو صورة للعملة
+          </h4>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300" data-i18n="postTitleArLabel">
+                عنوان المنشور (بالعربية)
+              </label>
+              <input
+                id="postTitleAr"
+                type="text"
+                required
+                placeholder="مثال: إثبات قفل حصة المطور على Streamflow"
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300" data-i18n="postTitleEnLabel">
+                عنوان المنشور (بالإنجليزية)
+              </label>
+              <input
+                id="postTitleEn"
+                type="text"
+                dir="ltr"
+                required
+                placeholder="e.g., Streamflow Dev Lock Proof Verified"
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300" data-i18n="postBodyArLabel">
+                نص المنشور (بالعربية)
+              </label>
+              <textarea
+                id="postBodyAr"
+                rows="3"
+                required
+                placeholder="اكتب تفاصيل التحديث أو الإعلان هنا..."
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300" data-i18n="postBodyEnLabel">
+                نص المنشور (بالإنجليزية)
+              </label>
+              <textarea
+                id="postBodyEn"
+                rows="3"
+                dir="ltr"
+                required
+                placeholder="Write post details in English..."
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300" data-i18n="postTagLabel">
+                الوسم / التصنيف
+              </label>
+              <input
+                id="postTag"
+                type="text"
+                dir="ltr"
+                value="ANNOUNCEMENT"
+                placeholder="SECURITY / MILESTONE"
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 font-mono text-xs text-verifiedEmerald focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300" data-i18n="postImageFileLabel">
+                رفع صورة من الجهاز (اختياري)
+              </label>
+              <input
+                id="postImageFile"
+                type="file"
+                accept="image/*"
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3 py-2 text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-neonCyan/20 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-neonCyan"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300" data-i18n="postImageUrlLabel">
+                أو رابط صورة مباشر (URL)
+              </label>
+              <input
+                id="postImageUrl"
+                type="url"
+                dir="ltr"
+                placeholder="https://..."
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 font-mono text-xs text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-neonCyan to-verifiedEmerald px-6 py-3 text-xs font-extrabold text-deepSpace shadow-cyanGlow transition hover:brightness-110"
+            data-i18n="publishPostBtn"
+          >
+            نشر المنشور فوراً على الموقع
+          </button>
+        </form>
+
+        <!-- Existing Posts List for Admin Management -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-white" data-i18n="managePostsHeading">
+            المنشورات الحالية على الموقع (يمكنك حذف أي منشور)
+          </h4>
+          <div id="adminPostsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Edit Professional About Section -->
+      <div id="adminTab-about" class="admin-tab-panel mt-6 hidden">
+        <form id="editAboutForm" class="space-y-4 rounded-2xl border border-white/10 bg-deepSpace/75 p-5">
+          <h4 class="text-base font-extrabold text-neonCyan" data-i18n="editAboutHeading">
+            تحديث النبذة الاحترافية عن العملة (عربي وإنجليزي)
+          </h4>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">العنوان الرئيسي للنبذة (عربي)</label>
+              <input
+                id="editAboutHeadingAr"
+                type="text"
+                required
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">Main About Headline (English)</label>
+              <input
+                id="editAboutHeadingEn"
+                type="text"
+                dir="ltr"
+                required
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">الفقرة الأساسية للنبذة (عربي)</label>
+              <textarea
+                id="editAboutBodyAr"
+                rows="4"
+                required
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              ></textarea>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">Primary About Paragraph (English)</label>
+              <textarea
+                id="editAboutBodyEn"
+                rows="4"
+                dir="ltr"
+                required
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">الفقرة التكميلية للنبذة (عربي)</label>
+              <textarea
+                id="editAboutSubAr"
+                rows="3"
+                required
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              ></textarea>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">Secondary About Paragraph (English)</label>
+              <textarea
+                id="editAboutSubEn"
+                rows="3"
+                dir="ltr"
+                required
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 text-sm text-white focus:border-neonCyan focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="rounded-xl bg-gradient-to-r from-neonCyan to-verifiedEmerald px-6 py-3 text-xs font-extrabold text-deepSpace shadow-cyanGlow transition hover:brightness-110"
+            data-i18n="saveAboutBtn"
+          >
+            حفظ وتحديث النبذة على الموقع
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 3: Contract Address & Transparency Links -->
+      <div id="adminTab-contract" class="admin-tab-panel mt-6 hidden">
+        <form id="editContractForm" class="space-y-4 rounded-2xl border border-white/10 bg-deepSpace/75 p-5">
+          <h4 class="text-base font-extrabold text-verifiedEmerald" data-i18n="editContractHeading">
+            تحديث عنوان العقد الرسمي (CA) وروابط التحقق
+          </h4>
+
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-300">عنوان العقد الرسمي (Contract Address - CA)</label>
+            <input
+              id="adminCaInput"
+              type="text"
+              dir="ltr"
+              placeholder="Paste Solana Contract Address here..."
+              class="w-full rounded-xl border border-white/15 bg-cyberSlate px-4 py-3 font-mono text-sm text-neonCyan focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">رابط محفظة المطور (Solscan URL)</label>
+              <input
+                id="adminDevWalletInput"
+                type="url"
+                dir="ltr"
+                placeholder="https://solscan.io/account/..."
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 font-mono text-xs text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">رابط إثبات القفل (Streamflow Lock URL)</label>
+              <input
+                id="adminStreamflowInput"
+                type="url"
+                dir="ltr"
+                placeholder="https://app.streamflow.finance/..."
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-3.5 py-2.5 font-mono text-xs text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="rounded-xl bg-gradient-to-r from-verifiedEmerald to-neonCyan px-6 py-3 text-xs font-extrabold text-deepSpace shadow-emeraldGlow transition hover:brightness-110"
+            data-i18n="saveContractBtn"
+          >
+            حفظ العقد والروابط
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 4: Change Admin Password -->
+      <div id="adminTab-security" class="admin-tab-panel mt-6 hidden">
+        <form id="dashboardChangePassForm" class="space-y-4 rounded-2xl border border-white/10 bg-deepSpace/75 p-5">
+          <h4 class="text-base font-extrabold text-purple-300" data-i18n="changePassHeading">
+            تغيير كلمة سر حساب الإدارة
+          </h4>
+
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-300">كلمة السر الحالية</label>
+            <input
+              id="dashCurrentPass"
+              type="password"
+              dir="ltr"
+              required
+              class="w-full rounded-xl border border-white/15 bg-cyberSlate px-4 py-2.5 font-mono text-sm text-white focus:border-neonCyan focus:outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">كلمة السر الجديدة</label>
+              <input
+                id="dashNewPass"
+                type="password"
+                dir="ltr"
+                required
+                minlength="6"
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-4 py-2.5 font-mono text-sm text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-slate-300">تأكيد كلمة السر الجديدة</label>
+              <input
+                id="dashConfirmPass"
+                type="password"
+                dir="ltr"
+                required
+                minlength="6"
+                class="w-full rounded-xl border border-white/15 bg-cyberSlate px-4 py-2.5 font-mono text-sm text-white focus:border-neonCyan focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <p id="dashPassError" class="hidden rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-bold text-red-300"></p>
+
+          <button
+            type="submit"
+            class="rounded-xl bg-gradient-to-r from-electricViolet to-neonCyan px-6 py-3 text-xs font-extrabold text-white shadow-violetGlow transition hover:brightness-110"
+            data-i18n="updatePassBtn"
+          >
+            تحديث كلمة السر الآن
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        ADMIN_PASS: 'zyn_admin_password_v1',
+        ADMIN_SESSION: 'zyn_admin_logged_in_v1',
+        POSTS: 'zyn_official_posts_v1',
+        ABOUT: 'zyn_professional_about_v1',
+        LINKS: 'zyn_transparency_links_v1',
+      };
+
+      const ADMIN_USERNAME = 'watan';
+      const DEFAULT_PASSWORD = 'ASDasd123A';
+      const RECOVERY_KEY = 'ZYN-ADMIN';
+
+      const defaultAboutContent = {
+        headingAr: 'معيار جديد للنزاهة والشفافية الفورية في عالم الأصول الرقمية',
+        headingEn: 'A New Standard of Integrity and Real-Time Transparency in Digital Assets',
+        bodyAr:
+          'تُعد عملة ZYN ($ZYN) نموذجاً حديثاً ومبتكراً على شبكة Solana فائقة السرعة، صُممت خصيصاً لإنهاء عصر الوعود الغامضة وإرساء مبدأ «إثبات الالتزام الحي» (Live Proof-of-Commitment). بدلاً من الاعتماد على وعود مستقبلية غير مضمونة، ترتكز ZYN على بنية انعدام الثقة (Zero-Trust Architecture) حيث يتم توثيق حصة المطور، عقود القفل الزمني عبر Streamflow، والمعالم التطويرية مباشرة على البلوكشين أمام جميع المتداولين لحظة بلحظة.',
+        bodyEn:
+          'ZYN ($ZYN) represents a modern, high-integrity asset on the ultra-fast Solana blockchain, purpose-built to replace vague roadmaps with the principle of Live Proof-of-Commitment. Built around a Zero-Trust Architecture, developer allocations, Streamflow time-locks, and real development milestones are documented and verifiable directly on-chain in real time.',
+        subAr:
+          'تجمع ZYN بين الزخم المجتمعي السريع على منصة pump.fun والانضباط التقني والأمني الصارم، مما يمنح المتداولين بيئة عادلة خالية من المحافظ الخفية (Anti-Bundle) ومدعومة بتحديثات مستمرة عبر حسابنا الرسمي على منصة X (@COINZYN).',
+        subEn:
+          'ZYN unites rapid community momentum on pump.fun with strict technical security discipline—delivering a fair, Anti-Bundle environment backed by continuous official updates via @COINZYN on X.',
+      };
+
+      const defaultPosts = [
+        {
+          id: 'post-init-1',
+          tag: 'OFFICIAL LAUNCH',
+          date: '2026-12-07',
+          titleAr: 'إطلاق الهوية الرسمية وحساب X المعتمد لعملة ZYN ($ZYN)',
+          titleEn: 'Official Brand Identity & Verified X Channel (@COINZYN) Live',
+          bodyAr:
+            'نرحب بجميع المتداولين في المنظومة الرسمية لعملة ZYN ($ZYN) على شبكة Solana. تم تفعيل حسابنا الرسمي الوحيد على منصة X (@COINZYN) ولوحة الشفافية الحية لضمان أعلى درجات الأمان والموثوقية قبل وأثناء الإطلاق على pump.fun.',
+          bodyEn:
+            'Welcome to the official ZYN ($ZYN) ecosystem on Solana. Our sole official X account (@COINZYN) and Live Transparency Dashboard are now active to guarantee verifiable security before and during our pump.fun fair launch.',
+          image: './image_generation_content/6515646814967105894',
+        },
+        {
+          id: 'post-init-2',
+          tag: 'SECURITY & LOCK',
+          date: '2026-12-07',
+          titleAr: 'التزام الشفافية المطلقة: محفظة مطور معلنة وقفل Streamflow',
+          titleEn: 'Absolute Transparency Pledge: Public Dev Wallet & Streamflow Lock',
+          bodyAr:
+            'وفق مبدأ Live Proof-of-Commitment، نلتزم بحصة مطور شفافة (1%–3% كحد أقصى) بدون أي تجميع محافظ خفية (Anti-Bundle)، مع قفل زمني موثق عبر بروتوكول Streamflow ونشر رابط المعاملة مباشرة هنا وعلى حساب @COINZYN.',
+          bodyEn:
+            'Under our Live Proof-of-Commitment framework, ZYN enforces a transparent 1%–3% max dev allocation with zero hidden wallet bundling, paired with a verifiable Streamflow time-lock published live here and on @COINZYN.',
+          image: '',
+        },
+      ];
+
+      const translations = {
+        ar: {
+          navSubtitle: 'إثبات الالتزام الحي • Solana',
+          navAbout: 'عن العملة',
+          navUpdates: 'المنشورات والتحديثات',
+          navTransparency: 'لوحة الشفافية',
+          navMilestones: 'المعالم الحية',
+          navRoadmap: 'خارطة الطريق',
+          navFaq: 'الأسئلة الشائعة',
+          navAdmin: 'الإدارة',
+          navAdminActive: 'لوحة الإدارة ✓',
+          navBuyBtn: 'شراء على pump.fun',
+          heroBadge: 'إطلاق عادل على شبكة SOLANA عبر PUMP.FUN',
+          heroHeadline: 'الشفافية المطلقة والمعالم الحية',
+          heroSubheadline:
+            'معيار جديد للنزاهة على شبكة سولانا عبر إطار Live Proof-of-Commitment — نستبدل الوعود الغامضة بإجراءات موثقة لحظياً على البلوكشين، محفظة مطور معلنة، وقفل زمني قابل للتحقق.',
+          ctaBuy: 'تداول على pump.fun',
+          ctaX: 'حساب X الرسمي (@COINZYN)',
+          ctaSolscan: 'فحص على Solscan',
+          caLabel: 'عنوان العقد الرسمي (Contract Address - CA)',
+          caPlaceholder: '[سيتم إضافة عنوان العقد الرسمي فور الإطلاق على pump.fun]',
+          copyBtn: 'نسخ العقد',
+          copiedBtn: 'تم النسخ!',
+          toastCopied: 'تم نسخ عنوان العقد الرسمي إلى الحافظة!',
+          toastCopyFailed: 'تعذر النسخ تلقائياً، انسخ العقد يدوياً.',
+          toastStorageFull: 'تعذر الحفظ: مساحة التخزين المحلية ممتلئة (جرّب صورة أصغر حجماً أو رابطاً مباشراً).',
+          transTitle: 'لوحة الشفافية والأمان الحية',
+          transSubtitle: 'كل مؤشر أمان موثق على البلوكشين وقابل للتحقق الفوري قبل اتخاذ أي قرار تداول.',
+          tCard1Title: 'محفظة المطور المعلنة',
+          tCard1Desc:
+            'حصة مطور شفافة بين 1% – 3% كحد أقصى بدون تجميع محافظ خفية (Anti-Bundle Verified) لضمان عدالة التوزيع.',
+          tCard1Link: 'عرض المحفظة على Solscan',
+          tCard2Title: 'قفل حصة المطور (Streamflow)',
+          tCard2Desc:
+            'قفل زمني موثق لحصة المطور عبر بروتوكول Streamflow فور الإطلاق لمنع البيع المفاجئ وبناء ثقة طويلة الأمد.',
+          tCard2Link: 'رابط إثبات القفل (قريباً)',
+          tCard3Title: 'إطلاق عادل على pump.fun',
+          tCard3Desc:
+            '0% بيع مسبق و 0% ضرائب فريق. تسعير شفاف بالكامل عبر منحنى Bonding Curve.',
+          tCard3Link: 'متابعة منحنى pump.fun',
+          tCard4Title: 'تنبيه الأمان والتحقق',
+          tCard4Desc:
+            'تحقق دائماً من مطابقة عنوان العقد الرسمي (CA) من هذا الموقع أو التغريدة المثبتة على حساب X الرسمي (@COINZYN) فقط لتجنب العقود المقلدة.',
+          tCard4Link: 'التحقق عبر حساب @COINZYN الرسمي',
+          aboutTitle: 'نبذة احترافية عن ZYN ($ZYN)',
+          statNetSub: 'سرعة فائقة ورسوم شبه معدومة',
+          statLaunchSub: 'إطلاق عادل 100%',
+          statDevSub: 'معلنة ومقفلة زمنياً',
+          statXSub: 'القناة الرسمية المعتمدة',
+          pillar1Title: 'بنية انعدام الثقة',
+          pillar1Desc:
+            'إزالة مخاوف التلاعب والمحافظ المخفية من اللحظة الأولى عبر إتاحة بيانات حصة المطور وقفل السيولة للتحقق الفوري والمباشر على البلوكشين.',
+          pillar2Title: 'المعالم الحية',
+          pillar2Desc:
+            'نمو ZYN مرتبط بخطوات ملموسة ومعلنة تُنفَّذ أمام أعين المتداولين وتُوثَّق بروابط معاملات حقيقية عند كل محطة سعرية.',
+          pillar3Title: 'نمو يقوده المجتمع',
+          pillar3Desc:
+            'بناء ثقافة تداول واعية يتشارك فيها المجتمع صناعة الزخم والمحتوى والرقابة المفتوحة على كل خطوة ينفذها المشروع.',
+          updatesTitle: 'منشورات وتحديثات ZYN الرسمية',
+          updatesSubtitle: 'آخر الإعلانات، إثباتات الشفافية، والصور الرسمية المنشورة من فريق إدارة ZYN ($ZYN).',
+          updatesFollowX: 'تابعنا على @COINZYN',
+          mileTitle: 'نظام المعالم الحية (Live Proof-of-Commitment)',
+          filterAll: 'جميع المعالم (4)',
+          filterNext: 'المعالم القادمة',
+          progressLabel: 'تقدم الإطلاق وتنفيذ الالتزامات الحية',
+          progressStatus: 'STAGE 01 — READY FOR PUMP.FUN LAUNCH',
+          m1Badge: 'ساعة الصفر',
+          m1Title: 'الإطلاق النظيف وإثبات قفل المطور (Dev Lock Proof)',
+          m1Desc:
+            'نشر العقد الرسمي (CA) فور الإنشاء على pump.fun وتنفيذ قفل زمني لحصة المطور عبر Streamflow مع نشر رابط المعاملة في التغريدة المثبتة.',
+          m2Badge: 'منتصف المنحنى',
+          m2Title: 'حرق رمزي موثق ومكافآت مجتمع ZYN',
+          m2Desc:
+            'عند بلوغ 50% من منحنى التسعير (Bonding Curve)، يتم تنفيذ معاملة حرق رمزي موثقة أو توزيع مكافآت لأفضل صناع المحتوى والميمز على X.',
+          m3Badge: 'اكتمال المنحنى',
+          m3Title: 'الانتقال للتداول الحر وتوثيق DEX Screener',
+          m3Desc:
+            'بعد اكتمال منحنى pump.fun وانتقال السيولة تلقائياً إلى DEX، يتم تحديث وتوثيق ملف العملة الرسمي على DEX Screener فوراً.',
+          m4Badge: 'ما بعد الإدراج',
+          m4Title: 'تفعيل خزينة المجتمع المعلنة (Community Treasury)',
+          m4Desc:
+            'تخصيص محفظة شفافية معلنة لدعم الحملات المجتمعية المستمرة ومسابقات التفاعل مع نشر تقارير دورية بروابط Solscan.',
+          roadTitle: 'خارطة الطريق التكتيكية (3 مراحل)',
+          p1Tag: 'قبل الإطلاق',
+          p1Title: 'التهيئة الصامتة وبناء الهوية',
+          p1Item1: 'تفعيل الموقع الرسمي وحساب X (@COINZYN) بالهوية البصرية الموحدة لـ ZYN ($ZYN).',
+          p1Item2: 'نشر محتوى تشويقي يشرح نظام المعالم الحية بدون نشر أي عقد مسبق لمنع البوتات.',
+          p1Item3: 'تجهيز محفظة إطلاق نظيفة ومعلنة على شبكة سولانا.',
+          p2Tag: 'أول 60 دقيقة',
+          p2Title: 'ساعة الصفر والإطلاق النظيف',
+          p2Item1: 'إطلاق العملة على pump.fun مع الشعار الرسمي وروابط الموقع وحساب X.',
+          p2Item2: 'تحديث عنوان العقد (CA) فوراً في الموقع وتثبيته في أعلى حساب X.',
+          p2Item3: 'تنفيذ قفل حصة المطور ونشر رابط الإثبات مع الالتزام بعدم البيع خلال المنحنى.',
+          p3Tag: 'ما بعد المنحنى',
+          p3Title: 'ما بعد الـ Bonding Curve والتوسع',
+          p3Item1: 'تحديث وتوثيق بيانات ZYN على DEX Screener فور انتقال السيولة.',
+          p3Item2: 'تفعيل المعالم المجتمعية ومسابقات صناعة المحتوى على X.',
+          p3Item3: 'نشر تقارير شفافية مستمرة لجميع المعاملات على البلوكشين.',
+          faqTitle: 'الأسئلة الشائعة وإخلاء المسؤولية',
+          q1: 'كيف يمكنني شراء عملة ZYN ($ZYN) على pump.fun؟',
+          a1: 'قم بتوصيل محفظة سولانا موثوقة (مثل Phantom أو Solflare) تحتوي على رصيد SOL، ثم تأكد من مطابقة عنوان العقد الرسمي (CA) الموجود أعلى هذه الصفحة أو في التغريدة المثبتة على حساب X قبل تنفيذ عملية الشراء على pump.fun.',
+          q2: 'كيف أتحقق من قفل حصة المطور ومحفظته المعلنة؟',
+          a2: 'من خلال قسم "لوحة الشفافية الحية" في هذا الموقع، نوفر رابط محفظة المطور على مستكشف Solscan ورابط عقد القفل الزمني على Streamflow للتحقق المباشر على البلوكشين في أي وقت.',
+          q3: 'أين أجد عنوان العقد الرسمي (CA) لتجنب العملات المقلدة؟',
+          a3: 'يتم نشر عنوان العقد الرسمي حصرياً في صندوق العقد أعلى هذا الموقع وفي التغريدة المثبتة بحساب X الرسمي (@COINZYN). لا تتعامل مع أي عنوان يُنشر في التعليقات أو الرسائل الخاصة.',
+          riskTitle: 'إخلاء المسؤولية وتحذير المخاطر (Risk Disclaimer)',
+          riskAr:
+            'تداول العملات الرقمية، وخاصة الإطلاقات الجديدة على منصات مثل pump.fun، ينطوي على تقلبات حادة ومخاطر عالية قد تصل إلى خسارة كامل رأس المال. عملة ZYN ($ZYN) هي تجربة مجتمعية للشفافية ولا تمثل أداة استثمارية أو وعداً بأرباح مالية. قم دائماً بأبحاثك الخاصة (DYOR) ولا تستثمر أموالاً لا يمكنك تحمل خسارتها.',
+          footerTagline: 'الشفافية المطلقة والمعالم الحية على شبكة Solana',
+          footerCopyCa: 'نسخ عنوان العقد (CA)',
+          copyright: '© 2026 ZYN ($ZYN). جميع الحقوق محفوظة.',
+          loginTitle: 'تسجيل دخول الإدارة',
+          loginSub: 'إدارة المحتوى، المنشورات، وإعدادات ZYN ($ZYN)',
+          usernameLabel: 'اسم المستخدم',
+          passwordLabel: 'كلمة السر',
+          loginSubmitBtn: 'دخول إلى لوحة التحكم',
+          forgotPassBtn: 'نسيت كلمة السر / إعادة تعيين كلمة السر؟',
+          resetTitle: 'إعادة تعيين كلمة السر',
+          resetSub: 'أدخل اسم المستخدم ورمز الاسترداد لتعيين كلمة سر جديدة للإدارة.',
+          recoveryKeyLabel: 'رمز الاسترداد الأمني',
+          newPassLabel: 'كلمة السر الجديدة',
+          confirmPassLabel: 'تأكيد كلمة السر الجديدة',
+          resetSubmitBtn: 'حفظ كلمة السر الجديدة',
+          backToLoginBtn: '← العودة إلى تسجيل الدخول',
+          dashTitle: 'لوحة تحكم إدارة ZYN ($ZYN)',
+          logoutBtn: 'تسجيل خروج',
+          tabPosts: '1. إضافة منشورات وصور',
+          tabAbout: '2. تعديل النبذة الاحترافية',
+          tabContract: '3. العقد وروابط الشفافية',
+          tabSecurity: '4. تغيير كلمة السر',
+        },
+        en: {
+          navSubtitle: 'Live Proof-of-Commitment • Solana',
+          navAbout: 'About',
+          navUpdates: 'Updates & Media',
+          navTransparency: 'Transparency',
+          navMilestones: 'Milestones',
+          navRoadmap: 'Roadmap',
+          navFaq: 'FAQ',
+          navAdmin: 'Admin',
+          navAdminActive: 'Admin Panel ✓',
+          navBuyBtn: 'Buy on pump.fun',
+          heroBadge: 'FAIR LAUNCH ON SOLANA VIA PUMP.FUN',
+          heroHeadline: 'The Standard for On-Chain Transparency',
+          heroSubheadline:
+            'Built on Solana around a Live Proof-of-Commitment framework — replacing vague promises with verifiable on-chain actions, a public dev wallet, and time-locked token proofs.',
+          ctaBuy: 'Buy on pump.fun',
+          ctaX: 'Official X (@COINZYN)',
+          ctaSolscan: 'Verify on Solscan',
+          caLabel: 'Official Contract Address (CA)',
+          caPlaceholder: '[Official CA will be updated upon pump.fun launch]',
+          copyBtn: 'Copy CA',
+          copiedBtn: 'Copied!',
+          toastCopied: 'Contract Address copied to clipboard!',
+          toastCopyFailed: 'Could not copy automatically. Please copy manually.',
+          toastStorageFull: 'Could not save: local storage quota exceeded (try a smaller image or image URL).',
+          transTitle: 'Live Transparency & Security Dashboard',
+          transSubtitle: 'Every security seal is verifiable on-chain in real time before you trade.',
+          tCard1Title: 'Public Dev Wallet',
+          tCard1Desc:
+            'Transparent 1%–3% max developer allocation with Anti-Bundle verification to guarantee fair distribution.',
+          tCard1Link: 'Inspect Wallet on Solscan',
+          tCard2Title: 'Streamflow Dev Lock',
+          tCard2Desc:
+            'Time-locked developer tokens via Streamflow immediately after launch to prevent sudden dumps and build lasting trust.',
+          tCard2Link: 'Verifiable Lock Proof (Pending)',
+          tCard3Title: 'Fair Launch on pump.fun',
+          tCard3Desc:
+            '0% presale and 0% team tax. Pure, transparent price discovery along the pump.fun bonding curve.',
+          tCard3Link: 'View Bonding Curve on pump.fun',
+          tCard4Title: 'Security Notice',
+          tCard4Desc:
+            'Always verify the official Contract Address (CA) exclusively from this website or our pinned post on X (@COINZYN) to avoid copycat tokens.',
+          tCard4Link: 'Verify via Official @COINZYN',
+          aboutTitle: 'Professional Overview — About ZYN ($ZYN)',
+          statNetSub: 'Ultra-fast & near-zero fees',
+          statLaunchSub: '100% Fair Launch',
+          statDevSub: 'Public & Time-Locked',
+          statXSub: 'Verified Official Channel',
+          pillar1Title: 'Zero-Trust Architecture',
+          pillar1Desc:
+            'Eliminate fears of hidden wallets or sudden rug pulls from day one with publicly verifiable dev holdings and time-locked token proofs.',
+          pillar2Title: 'Live Milestones',
+          pillar2Desc:
+            'Every stage of ZYN growth is tied to tangible actions executed in front of the community and documented with on-chain transaction links.',
+          pillar3Title: 'Community-Centric Growth',
+          pillar3Desc:
+            'Fostering an informed trading culture where holders co-create momentum, memes, and open accountability at every step.',
+          updatesTitle: 'Official ZYN Updates & Media Feed',
+          updatesSubtitle: 'Latest announcements, transparency proofs, and official media posted by the ZYN ($ZYN) team.',
+          updatesFollowX: 'Follow @COINZYN',
+          mileTitle: 'Live Milestones Tracker',
+          filterAll: 'All Milestones (4)',
+          filterNext: 'Upcoming Milestones',
+          progressLabel: 'Launch & Live Commitment Progress',
+          progressStatus: 'STAGE 01 — READY FOR PUMP.FUN LAUNCH',
+          m1Badge: 'ZERO HOUR',
+          m1Title: 'Clean Launch & Dev Lock Proof',
+          m1Desc:
+            'Publish the official CA upon pump.fun creation and execute a Streamflow time-lock on dev tokens with the transaction link pinned on X.',
+          m2Badge: '50% CURVE',
+          m2Title: 'Verified Token Burn & Community Rewards',
+          m2Desc:
+            'At 50% bonding curve completion, execute a verifiable on-chain burn or distribute transparent creator rewards to active ZYN meme makers.',
+          m3Badge: '100% GRADUATION',
+          m3Title: 'DEX Migration & DEX Screener Verification',
+          m3Desc:
+            'Upon bonding curve completion and automatic liquidity migration, immediately update and verify ZYN profile metadata on DEX Screener.',
+          m4Badge: 'POST-MIGRATION',
+          m4Title: 'Public Community Treasury Activation',
+          m4Desc:
+            'Activate a publicly trackable transparency wallet to fund ongoing community campaigns with regular Solscan transaction reports.',
+          roadTitle: '3-Phase Tactical Roadmap',
+          p1Tag: 'Pre-Launch (-24H)',
+          p1Title: 'Silent Preparation & Identity',
+          p1Item1: 'Activate the official website and X profile (@COINZYN) with unified ZYN ($ZYN) visual identity.',
+          p1Item2: 'Share teaser posts introducing Live Milestones without leaking a pre-launch CA to prevent sniper bots.',
+          p1Item3: 'Prepare a clean, publicly disclosed Solana launch wallet.',
+          p2Tag: 'First 60 Mins',
+          p2Title: 'Zero-Hour Fair Launch & Lock Proof',
+          p2Item1: 'Deploy ZYN ($ZYN) on pump.fun with official emblem, website, and X links.',
+          p2Item2: 'Update the official Contract Address (CA) immediately on this site and pin it on X.',
+          p2Item3: 'Execute developer token lock and publish proof while holding zero-sell discipline during the curve.',
+          p3Tag: 'Post-Migration',
+          p3Title: 'Post-Migration & DEX Verification',
+          p3Item1: 'Verify official ZYN token info and links on DEX Screener right after graduation.',
+          p3Item2: 'Activate community milestones and X creator raids.',
+          p3Item3: 'Publish continuous on-chain transparency updates for all community initiatives.',
+          faqTitle: 'FAQ & Risk Disclaimer',
+          q1: 'How do I buy ZYN ($ZYN) on pump.fun?',
+          a1: 'Connect a trusted Solana wallet (such as Phantom or Solflare) funded with SOL, verify the exact Contract Address (CA) shown at the top of this page or pinned on X, and swap SOL for $ZYN on pump.fun.',
+          q2: 'How can I verify the developer lock and public dev wallet?',
+          a2: 'Use the Live Transparency Dashboard on this website to inspect the public dev wallet on Solscan and verify the Streamflow time-lock contract directly on-chain.',
+          q3: 'Where do I find the official Contract Address (CA)?',
+          a3: 'The official CA is published exclusively in the Contract Address box on this website and in the pinned post on our official X account (@COINZYN). Ignore any links sent via DMs or replies.',
+          riskTitle: 'Risk Disclaimer',
+          riskAr:
+            'Cryptocurrency trading, especially new token launches on platforms like pump.fun, carries extreme volatility and high risk of complete financial loss. ZYN ($ZYN) is a community experiment in transparency and does not represent an investment contract or guaranteed returns. Always do your own research (DYOR) and never invest money you cannot afford to lose.',
+          footerTagline: 'The Standard for On-Chain Transparency on Solana',
+          footerCopyCa: 'Copy Contract Address (CA)',
+          copyright: '© 2026 ZYN ($ZYN). All rights reserved.',
+          loginTitle: 'Admin Portal Login',
+          loginSub: 'Manage posts, media, and ZYN ($ZYN) settings',
+          usernameLabel: 'Username',
+          passwordLabel: 'Password',
+          loginSubmitBtn: 'Sign In to Dashboard',
+          forgotPassBtn: 'Forgot / Reset Password?',
+          resetTitle: 'Reset Admin Password',
+          resetSub: 'Enter your username and security recovery key to set a new password.',
+          recoveryKeyLabel: 'Security Recovery Key',
+          newPassLabel: 'New Password',
+          confirmPassLabel: 'Confirm New Password',
+          resetSubmitBtn: 'Save New Password',
+          backToLoginBtn: '← Back to Login',
+          dashTitle: 'ZYN ($ZYN) Admin Control Panel',
+          logoutBtn: 'Logout',
+          tabPosts: '1. Posts & Media',
+          tabAbout: '2. Edit About Section',
+          tabContract: '3. CA & Transparency Links',
+          tabSecurity: '4. Change Password',
+        },
+      };
+
+      let currentLang = 'ar';
+      const htmlEl = document.documentElement;
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const langToggleLabel = document.getElementById('langToggleLabel');
+
+      // Toast Notification Banner Logic
+      const toastEl = document.getElementById('toastNotification');
+      const toastMsgEl = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function triggerToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-6');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-6');
+        }, 2600);
+      }
+
+      // Safe Storage Helpers
+      function safeSetItem(key, value) {
+        try {
+          localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          triggerToast(translations[currentLang].toastStorageFull);
+          return false;
+        }
+      }
+
+      function safeRemoveItem(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (err) {
+          // ignore
+        }
+      }
+
+      function getStoredPassword() {
+        try {
+          return localStorage.getItem(STORAGE_KEYS.ADMIN_PASS) || DEFAULT_PASSWORD;
+        } catch (err) {
+          return DEFAULT_PASSWORD;
+        }
+      }
+
+      function setStoredPassword(newPass) {
+        return safeSetItem(STORAGE_KEYS.ADMIN_PASS, newPass);
+      }
+
+      function isAdminLoggedIn() {
+        try {
+          return localStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function setAdminSession(active) {
+        if (active) {
+          safeSetItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+        } else {
+          safeRemoveItem(STORAGE_KEYS.ADMIN_SESSION);
+        }
+        updateAdminNavState();
+      }
+
+      function getStoredPosts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.POSTS);
+          if (raw === null) return defaultPosts;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : defaultPosts;
+        } catch (e) {
+          return defaultPosts;
+        }
+      }
+
+      function saveStoredPosts(posts) {
+        return safeSetItem(STORAGE_KEYS.POSTS, JSON.stringify(posts));
+      }
+
+      function getStoredAbout() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.ABOUT);
+          if (!raw) return defaultAboutContent;
+          return Object.assign({}, defaultAboutContent, JSON.parse(raw));
+        } catch (e) {
+          return defaultAboutContent;
+        }
+      }
+
+      function saveStoredAbout(aboutObj) {
+        return safeSetItem(STORAGE_KEYS.ABOUT, JSON.stringify(aboutObj));
+      }
+
+      function getStoredLinks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.LINKS);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveStoredLinks(linksObj) {
+        return safeSetItem(STORAGE_KEYS.LINKS, JSON.stringify(linksObj));
+      }
+
+      // Render Dynamic About Content
+      function renderAboutSection() {
+        const about = getStoredAbout();
+        const hEl = document.getElementById('aboutDynamicHeading');
+        const bEl = document.getElementById('aboutDynamicBody');
+        const sEl = document.getElementById('aboutDynamicSubBody');
+
+        if (hEl) hEl.textContent = currentLang === 'ar' ? about.headingAr : about.headingEn;
+        if (bEl) bEl.textContent = currentLang === 'ar' ? about.bodyAr : about.bodyEn;
+        if (sEl) sEl.textContent = currentLang === 'ar' ? about.subAr : about.subEn;
+      }
+
+      // Render Stored Contract Address & Links
+      function renderLinksAndCa() {
+        const links = getStoredLinks();
+        const caEl = document.getElementById('contractAddress');
+        const devLinkEl = document.getElementById('devWalletLink');
+        const streamLinkEl = document.getElementById('streamflowLockLink');
+        const heroSolscanEl = document.getElementById('heroSolscanLink');
+
+        if (caEl) {
+          if (links.ca && links.ca.trim() !== '') {
+            caEl.textContent = links.ca.trim();
+          } else {
+            caEl.textContent = translations[currentLang].caPlaceholder;
+          }
+        }
+        if (devLinkEl && links.devWallet) {
+          devLinkEl.href = links.devWallet;
+        }
+        if (heroSolscanEl && links.devWallet) {
+          heroSolscanEl.href = links.devWallet;
+        }
+        if (streamLinkEl && links.streamflow) {
+          streamLinkEl.href = links.streamflow;
+        }
+      }
+
+      // Escape HTML helper to keep dynamic posts XSS-safe
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Render Dynamic Posts on Public Page + Admin Management List
+      function renderPosts() {
+        const posts = getStoredPosts();
+        const gridEl = document.getElementById('postsGrid');
+        const adminListEl = document.getElementById('adminPostsList');
+
+        if (gridEl) {
+          if (posts.length === 0) {
+            gridEl.innerHTML =
+              '<div class="col-span-full rounded-3xl border border-white/10 bg-cyberSlate/70 p-8 text-center text-sm text-slate-400">' +
+              (currentLang === 'ar'
+                ? 'لا توجد منشورات منشورة حالياً. يمكنك إضافة منشور جديد من لوحة الإدارة.'
+                : 'No posts published yet. Add a new post from the Admin Control Panel.') +
+              '</div>';
+          } else {
+            gridEl.innerHTML = posts
+              .map(function (post) {
+                const title = currentLang === 'ar' ? post.titleAr : post.titleEn;
+                const body = currentLang === 'ar' ? post.bodyAr : post.bodyEn;
+                const hasImage = post.image && post.image.trim() !== '';
+
+                return (
+                  '<article class="glass-slate flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 transition hover:-translate-y-1 hover:border-neonCyan/60">' +
+                  (hasImage
+                    ? '<div class="relative h-52 w-full overflow-hidden border-b border-white/10 bg-deepSpace">' +
+                      '<img src="' +
+                      escapeHtml(post.image) +
+                      '" alt="' +
+                      escapeHtml(title) +
+                      '" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111629/00f0ff?text=ZYN+%24ZYN';" class="h-full w-full object-cover" />' +
+                      '</div>'
+                    : '') +
+                  '<div class="flex flex-1 flex-col justify-between p-6">' +
+                  '<div>' +
+                  '<div class="mb-3 flex items-center justify-between gap-2">' +
+                  '<span class="rounded-full bg-neonCyan/15 px-3 py-1 font-mono text-[11px] font-bold text-neonCyan">' +
+                  escapeHtml(post.tag || 'UPDATE') +
+                  '</span>' +
+                  '<span class="font-mono text-[11px] text-slate-400">' +
+                  escapeHtml(post.date || '') +
+                  '</span>' +
+                  '</div>' +
+                  '<h3 class="text-lg font-extrabold leading-snug text-white">' +
+                  escapeHtml(title) +
+                  '</h3>' +
+                  '<p class="mt-2.5 text-sm leading-relaxed text-slate-300">' +
+                  escapeHtml(body) +
+                  '</p>' +
+                  '</div>' +
+                  '<div class="mt-5 flex items-center justify-between border-t border-white/10 pt-3">' +
+                  '<span class="font-mono text-[11px] font-bold text-verifiedEmerald">ZYN ($ZYN)</span>' +
+                  '<a href="https://x.com/COINZYN" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-bold text-neonCyan hover:underline">@COINZYN ↗</a>' +
+                  '</div>' +
+                  '</div>' +
+                  '</article>'
+                );
+              })
+              .join('');
+          }
+        }
+
+        if (adminListEl) {
+          if (posts.length === 0) {
+            adminListEl.innerHTML =
+              '<p class="rounded-2xl border border-white/10 bg-cyberSlate px-4 py-3 text-xs text-slate-400">' +
+              (currentLang === 'ar' ? 'لا توجد منشورات حالياً.' : 'No posts available.') +
+              '</p>';
+          } else {
+            adminListEl.innerHTML = posts
+              .map(function (post) {
+                return (
+                  '<div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-cyberSlate px-4 py-3">' +
+                  '<div class="min-w-0 flex-1">' +
+                  '<p class="truncate text-xs font-extrabold text-white">' +
+                  escapeHtml(post.titleAr) +
+                  ' / ' +
+                  escapeHtml(post.titleEn) +
+                  '</p>' +
+                  '<p class="font-mono text-[11px] text-slate-400">' +
+                  escapeHtml(post.tag) +
+                  ' • ' +
+                  escapeHtml(post.date) +
+                  '</p>' +
+                  '</div>' +
+                  '<button type="button" data-delete-post-id="' +
+                  escapeHtml(post.id) +
+                  '" class="delete-post-btn shrink-0 rounded-xl border border-red-500/40 bg-red-500/15 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500 hover:text-white">' +
+                  (currentLang === 'ar' ? 'حذف' : 'Delete') +
+                  '</button>' +
+                  '</div>'
+                );
+              })
+              .join('');
+
+            document.querySelectorAll('.delete-post-btn').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const targetId = btn.getAttribute('data-delete-post-id');
+                const updated = getStoredPosts().filter(function (p) {
+                  return p.id !== targetId;
+                });
+                if (saveStoredPosts(updated)) {
+                  renderPosts();
+                  triggerToast(currentLang === 'ar' ? 'تم حذف المنشور بنجاح' : 'Post deleted');
+                }
+              });
+            });
+          }
+        }
+      }
+
+      function updateAdminNavState() {
+        const navLabel = document.getElementById('adminNavLabel');
+        if (!navLabel) return;
+        const dict = translations[currentLang];
+        navLabel.textContent = isAdminLoggedIn() ? dict.navAdminActive : dict.navAdmin;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = translations[lang];
+        if (!dict) return;
+
+        htmlEl.setAttribute('lang', lang);
+        htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        if (langToggleLabel) {
+          langToggleLabel.textContent = lang === 'ar' ? 'English' : 'العربية';
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        updateAdminNavState();
+        renderAboutSection();
+        renderLinksAndCa();
+        renderPosts();
+      }
+
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', function () {
+          applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        });
+      }
+
+      // Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        if (menuIconOpen && menuIconClose) {
+          menuIconOpen.classList.toggle('hidden', open);
+          menuIconClose.classList.toggle('hidden', !open);
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          setMobileMenu(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      // Copy Contract Address Logic (Clipboard API + execCommand fallback)
+      const contractAddressEl = document.getElementById('contractAddress');
+      const copyCaBtn = document.getElementById('copyCaBtn');
+      const footerCopyCaBtn = document.getElementById('footerCopyCaBtn');
+      const copyBtnText = document.getElementById('copyBtnText');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      function copyViaExecCommand(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (err) {
+          success = false;
+        }
+        document.body.removeChild(tempInput);
+        return success;
+      }
+
+      function onCopySuccess() {
+        const dict = translations[currentLang];
+        if (copyBtnText) copyBtnText.textContent = dict.copiedBtn;
+        if (copyFeedback) copyFeedback.textContent = dict.toastCopied;
+        triggerToast(dict.toastCopied);
+
+        setTimeout(function () {
+          if (copyBtnText) copyBtnText.textContent = translations[currentLang].copyBtn;
+          if (copyFeedback) copyFeedback.textContent = '';
+        }, 2400);
+      }
+
+      function handleCopyCa() {
+        if (!contractAddressEl) return;
+        const caValue = (contractAddressEl.textContent || '').trim();
+        if (!caValue) return;
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard
+            .writeText(caValue)
+            .then(onCopySuccess)
+            .catch(function () {
+              if (copyViaExecCommand(caValue)) {
+                onCopySuccess();
+              } else {
+                triggerToast(translations[currentLang].toastCopyFailed);
+              }
+            });
+        } else if (copyViaExecCommand(caValue)) {
+          onCopySuccess();
+        } else {
+          triggerToast(translations[currentLang].toastCopyFailed);
+        }
+      }
+
+      if (copyCaBtn) copyCaBtn.addEventListener('click', handleCopyCa);
+      if (footerCopyCaBtn) footerCopyCaBtn.addEventListener('click', handleCopyCa);
+
+      // Milestone Interactive Filter
+      const filterButtons = document.querySelectorAll('.milestone-filter-btn');
+      const milestoneCards = document.querySelectorAll('.milestone-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-milestone-filter');
+
+          filterButtons.forEach(function (b) {
+            b.classList.remove('border-neonCyan', 'bg-neonCyan/20', 'text-neonCyan');
+            b.classList.add('border-white/15', 'bg-cyberSlate', 'text-slate-300');
+          });
+          btn.classList.remove('border-white/15', 'bg-cyberSlate', 'text-slate-300');
+          btn.classList.add('border-neonCyan', 'bg-neonCyan/20', 'text-neonCyan');
+
+          milestoneCards.forEach(function (card) {
+            const status = card.getAttribute('data-status');
+            if (filter === 'all' || status === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ADMIN PORTAL LOGIC
+      const authModal = document.getElementById('adminAuthModal');
+      const dashboardModal = document.getElementById('adminDashboardModal');
+      const loginView = document.getElementById('loginView');
+      const resetPasswordView = document.getElementById('resetPasswordView');
+
+      function closeAuthModal() {
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+      }
+
+      function closeDashboardModal() {
+        dashboardModal.classList.add('hidden');
+        dashboardModal.classList.remove('flex');
+      }
+
+      function openAdminPortal() {
+        if (isAdminLoggedIn()) {
+          populateAdminForms();
+          dashboardModal.classList.remove('hidden');
+          dashboardModal.classList.add('flex');
+        } else {
+          loginView.classList.remove('hidden');
+          resetPasswordView.classList.add('hidden');
+          authModal.classList.remove('hidden');
+          authModal.classList.add('flex');
+        }
+      }
+
+      function populateAdminForms() {
+        const about = getStoredAbout();
+        const links = getStoredLinks();
+
+        document.getElementById('editAboutHeadingAr').value = about.headingAr;
+        document.getElementById('editAboutHeadingEn').value = about.headingEn;
+        document.getElementById('editAboutBodyAr').value = about.bodyAr;
+        document.getElementById('editAboutBodyEn').value = about.bodyEn;
+        document.getElementById('editAboutSubAr').value = about.subAr;
+        document.getElementById('editAboutSubEn').value = about.subEn;
+
+        document.getElementById('adminCaInput').value = links.ca || '';
+        document.getElementById('adminDevWalletInput').value = links.devWallet || '';
+        document.getElementById('adminStreamflowInput').value = links.streamflow || '';
+
+        renderPosts();
+      }
+
+      ['openAdminBtn', 'mobileAdminBtn', 'footerAdminBtn'].forEach(function (btnId) {
+        const el = document.getElementById(btnId);
+        if (el) el.addEventListener('click', openAdminPortal);
+      });
+
+      document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+      document.getElementById('closeDashboardBtn').addEventListener('click', closeDashboardModal);
+
+      // Close modal on backdrop click or Escape key
+      authModal.addEventListener('click', function (e) {
+        if (e.target === authModal) closeAuthModal();
+      });
+      dashboardModal.addEventListener('click', function (e) {
+        if (e.target === dashboardModal) closeDashboardModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (!authModal.classList.contains('hidden')) closeAuthModal();
+          if (!dashboardModal.classList.contains('hidden')) closeDashboardModal();
+        }
+      });
+
+      // Switch between Login and Password Reset views
+      document.getElementById('switchToResetBtn').addEventListener('click', function () {
+        loginView.classList.add('hidden');
+        resetPasswordView.classList.remove('hidden');
+      });
+
+      document.getElementById('backToLoginBtn').addEventListener('click', function () {
+        resetPasswordView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+      });
+
+      // Handle Admin Login
+      document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const userVal = document.getElementById('loginUsername').value.trim();
+        const passVal = document.getElementById('loginPassword').value;
+        const errEl = document.getElementById('loginErrorMsg');
+
+        if (userVal === ADMIN_USERNAME && passVal === getStoredPassword()) {
+          errEl.classList.add('hidden');
+          setAdminSession(true);
+          closeAuthModal();
+          document.getElementById('adminLoginForm').reset();
+          populateAdminForms();
+          dashboardModal.classList.remove('hidden');
+          dashboardModal.classList.add('flex');
+          triggerToast(currentLang === 'ar' ? 'مرحباً بك يا watan في لوحة الإدارة!' : 'Welcome back, watan!');
+        } else {
+          errEl.textContent =
+            currentLang === 'ar'
+              ? 'اسم المستخدم أو كلمة السر غير صحيحة!'
+              : 'Invalid username or password!';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      // Handle Password Reset (Forgot Password)
+      document.getElementById('adminResetForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const userVal = document.getElementById('resetUsername').value.trim();
+        const keyVal = document.getElementById('resetRecoveryKey').value.trim();
+        const newPass = document.getElementById('resetNewPassword').value;
+        const confirmPass = document.getElementById('resetConfirmPassword').value;
+        const msgEl = document.getElementById('resetFeedbackMsg');
+
+        if (userVal !== ADMIN_USERNAME || keyVal !== RECOVERY_KEY) {
+          msgEl.textContent =
+            currentLang === 'ar'
+              ? 'اسم المستخدم أو رمز الاسترداد غير صحيح!'
+              : 'Invalid username or recovery key!';
+          msgEl.classList.remove('hidden');
+          return;
+        }
+
+        if (newPass !== confirmPass) {
+          msgEl.textContent =
+            currentLang === 'ar'
+              ? 'كلمة السر الجديدة وتأكيدها غير متطابقين!'
+              : 'New passwords do not match!';
+          msgEl.classList.remove('hidden');
+          return;
+        }
+
+        if (setStoredPassword(newPass)) {
+          msgEl.classList.add('hidden');
+          document.getElementById('adminResetForm').reset();
+          resetPasswordView.classList.add('hidden');
+          loginView.classList.remove('hidden');
+          triggerToast(
+            currentLang === 'ar'
+              ? 'تمت إعادة تعيين كلمة السر بنجاح! يمكنك تسجيل الدخول الآن.'
+              : 'Password reset successful! You can now log in.'
+          );
+        }
+      });
+
+      // Handle Logout
+      document.getElementById('adminLogoutBtn').addEventListener('click', function () {
+        setAdminSession(false);
+        closeDashboardModal();
+        triggerToast(currentLang === 'ar' ? 'تم تسجيل الخروج من الإدارة' : 'Logged out of Admin Panel');
+      });
+
+      // Dashboard Tabs Switching
+      document.querySelectorAll('.admin-tab-btn').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+          const targetTab = tabBtn.getAttribute('data-admin-tab');
+
+          document.querySelectorAll('.admin-tab-btn').forEach(function (b) {
+            b.classList.remove('border-neonCyan', 'bg-neonCyan/20', 'text-neonCyan');
+            b.classList.add('border-white/15', 'bg-deepSpace', 'text-slate-300');
+          });
+          tabBtn.classList.remove('border-white/15', 'bg-deepSpace', 'text-slate-300');
+          tabBtn.classList.add('border-neonCyan', 'bg-neonCyan/20', 'text-neonCyan');
+
+          document.querySelectorAll('.admin-tab-panel').forEach(function (panel) {
+            panel.classList.add('hidden');
+          });
+          const activePanel = document.getElementById('adminTab-' + targetTab);
+          if (activePanel) activePanel.classList.remove('hidden');
+        });
+      });
+
+      // Add New Post (Supports File Upload via FileReader OR Image URL)
+      document.getElementById('addPostForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const titleAr = document.getElementById('postTitleAr').value.trim();
+        const titleEn = document.getElementById('postTitleEn').value.trim();
+        const bodyAr = document.getElementById('postBodyAr').value.trim();
+        const bodyEn = document.getElementById('postBodyEn').value.trim();
+        const tag = document.getElementById('postTag').value.trim() || 'UPDATE';
+        const imageUrl = document.getElementById('postImageUrl').value.trim();
+        const fileInput = document.getElementById('postImageFile');
+
+        function finalizeSavePost(finalImage) {
+          const today = new Date().toISOString().slice(0, 10);
+          const newPost = {
+            id: 'post-' + Date.now(),
+            tag: tag.toUpperCase(),
+            date: today,
+            titleAr: titleAr,
+            titleEn: titleEn,
+            bodyAr: bodyAr,
+            bodyEn: bodyEn,
+            image: finalImage,
+          };
+
+          const posts = getStoredPosts();
+          const updatedPosts = [newPost].concat(posts);
+          if (saveStoredPosts(updatedPosts)) {
+            renderPosts();
+            document.getElementById('addPostForm').reset();
+            document.getElementById('postTag').value = 'ANNOUNCEMENT';
+            triggerToast(
+              currentLang === 'ar'
+                ? 'تم نشر المنشور بنجاح على الموقع!'
+                : 'Post published live to the website!'
+            );
+          }
+        }
+
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            finalizeSavePost(ev.target.result);
+          };
+          reader.readAsDataURL(fileInput.files[0]);
+        } else {
+          finalizeSavePost(imageUrl);
+        }
+      });
+
+      // Edit & Save Professional About Text
+      document.getElementById('editAboutForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const updatedAbout = {
+          headingAr: document.getElementById('editAboutHeadingAr').value.trim(),
+          headingEn: document.getElementById('editAboutHeadingEn').value.trim(),
+          bodyAr: document.getElementById('editAboutBodyAr').value.trim(),
+          bodyEn: document.getElementById('editAboutBodyEn').value.trim(),
+          subAr: document.getElementById('editAboutSubAr').value.trim(),
+          subEn: document.getElementById('editAboutSubEn').value.trim(),
+        };
+        if (saveStoredAbout(updatedAbout)) {
+          renderAboutSection();
+          triggerToast(
+            currentLang === 'ar'
+              ? 'تم تحديث النبذة الاحترافية على الموقع!'
+              : 'Professional About section updated!'
+          );
+        }
+      });
+
+      // Save Contract Address & Transparency Links
+      document.getElementById('editContractForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const updatedLinks = {
+          ca: document.getElementById('adminCaInput').value.trim(),
+          devWallet: document.getElementById('adminDevWalletInput').value.trim(),
+          streamflow: document.getElementById('adminStreamflowInput').value.trim(),
+        };
+        if (saveStoredLinks(updatedLinks)) {
+          renderLinksAndCa();
+          triggerToast(
+            currentLang === 'ar'
+              ? 'تم حفظ عنوان العقد وروابط الشفافية!'
+              : 'Contract Address & links saved!'
+          );
+        }
+      });
+
+      // Change Password inside Dashboard
+      document.getElementById('dashboardChangePassForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const curr = document.getElementById('dashCurrentPass').value;
+        const next = document.getElementById('dashNewPass').value;
+        const conf = document.getElementById('dashConfirmPass').value;
+        const errEl = document.getElementById('dashPassError');
+
+        if (curr !== getStoredPassword()) {
+          errEl.textContent =
+            currentLang === 'ar' ? 'كلمة السر الحالية غير صحيحة!' : 'Current password is incorrect!';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (next !== conf) {
+          errEl.textContent =
+            currentLang === 'ar' ? 'كلمتا السر الجديدتان غير متطابقتين!' : 'New passwords do not match!';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        if (setStoredPassword(next)) {
+          errEl.classList.add('hidden');
+          document.getElementById('dashboardChangePassForm').reset();
+          triggerToast(
+            currentLang === 'ar' ? 'تم تحديث كلمة سر الإدارة بنجاح!' : 'Admin password updated!'
+          );
+        }
+      });
+
+      // Initial Boot
+      applyLanguage('ar');
+    })();
+  </script>
+</body>
+</html>
